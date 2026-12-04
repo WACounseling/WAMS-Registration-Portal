@@ -362,7 +362,7 @@ function header(){const o=(v,t)=>`<option value="${v}"${S.p===v?' selected':''}>
  <optgroup label="Parents">${FEAT.map(s=>o('par:'+s.id,s.par+' (parent of '+s.first+')')).join('')}</optgroup>
  <optgroup label="Teachers">${Object.entries(TEA).map(([k,t])=>o('tea:'+k,t.n+' · '+t.d)).join('')}</optgroup>
  <optgroup label="Administration">${Object.entries(ADM).map(([k,a])=>o('adm:'+k,a.n+' · '+a.r)).join('')}</optgroup></select>
- <button class="rst" data-a="reset" type="button">Reset demo</button></div></div></header><div class="hash"></div>`}
+ ${S.p?'<button class="rst" data-a="as" data-v="" type="button">← Back to sign-in</button>':''}<button class="rst" data-a="reset" type="button">Reset demo</button></div></div></header><div class="hash"></div>`}
 function landing(){
  return `<h1>Sign in to course registration</h1><p class="mut" style="max-width:62ch">Choose who to sign in as. In this demo anyone can switch roles from the menu at the top.</p>
  <div class="land"><div class="card"><h2>Students and families</h2><div class="plist">${FEAT.map(s=>`<div class="prow"><span class="who-cell">${av(s)}<span><b>${esc(s.name)}</b><br><span class="sm mut">Rising ${s.grade+1}th</span></span></span><span class="bt"><button class="btn s gh" data-a="as" data-v="stu:${s.id}">Student</button><button class="btn s gh" data-a="as" data-v="par:${s.id}">Parent</button></span></div>`).join('')}</div></div>
