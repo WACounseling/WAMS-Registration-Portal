@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WA Course Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a school office tool used by families, faculty and administrators
+   IDEA the paper registration sheet, made trustworthy: one sheet per student, recommended, chosen, signed, routed
+   PICTURE the student's plan sheet itself: next year's classes with level badges and course numbers
+   COLOUR white ground, Woodward Red dominant, cream panels, slate and green for status
+   TYPE Montserrat 800 display + Montserrat text; Caveat for typed signatures
+   LAYOUT red header band with hashed rule; profile + steps, then the plan table full width; phone stacks and tables become cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161011);--ink:light-dark(#1c1617,#f2ecea);--mut:light-dark(#625a5b,#b8adab);--line:light-dark(#e4dfd3,#3a2d2e);--pan:light-dark(#f8f5ee,#211819);--cream:light-dark(#ebe6d2,#2e2425);--red:#9d2235;--redk:#7d0a1c;--acc:light-dark(#9d2235,#f0909b);--ok:light-dark(#22693f,#7fd6a0);--okb:light-dark(#e2f2e8,#163222);--wn:light-dark(#7a4f00,#f5c46e);--wnb:light-dark(#fdf0d4,#35290f);--no:light-dark(#9d2235,#f0909b);--nob:light-dark(#f8e1e4,#3a1a1e);--sl:light-dark(#3f6378,#9cc2d6);--slb:light-dark(#e3edf2,#1a2a33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h2{font-size:20px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:.4em 0}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{background:var(--red);color:#fff;padding-block:14px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}
+.wm{font-weight:800;font-size:17px;line-height:1.02;letter-spacing:.06em}
+.brand .sub{border-left:1px solid #ffffff66;padding-left:14px;font-weight:500;font-size:14px}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who label{font-size:13px;font-weight:600}
+.who select{background:#fff;color:#1c1617;border:0;border-radius:6px;padding:8px 10px;font-size:14px;max-width:270px}
+.who .rst{background:transparent;border:1px solid #ffffff99;color:#fff;border-radius:6px;padding:7px 10px;font-size:13px;cursor:pointer}
+.hash{height:9px;background:repeating-linear-gradient(135deg,var(--red) 0 2px,transparent 2px 8px)}
+.wrap{max-width:1240px;margin:auto;padding-block:26px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.sec{margin-top:26px}
+.sec-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.mut{color:var(--mut)}
+.sm{font-size:13px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.btn:hover{background:var(--redk)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gh{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.gh:hover{background:var(--nob)}
+.btn.s{padding:6px 11px;min-height:32px;font-size:13px}
+.link{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.inp,select.inp,textarea.inp{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:9px 10px;font-size:15px}
+textarea.inp{min-height:64px;resize:vertical}
+.inp:focus,.btn:focus-visible,.link:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lbl{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+.lv{display:inline-block;font-size:11.5px;font-weight:800;border-radius:4px;padding:2px 6px;letter-spacing:.03em;vertical-align:1px;white-space:nowrap}
+.lv-HP{background:var(--red);color:#fff}
+.lv-EP{border:1.5px solid var(--acc);color:var(--acc);padding:1px 5px}
+.lv-CP{background:var(--cream);color:var(--ink)}
+.lv-TP{background:#4c768e;color:#fff}
+.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}
+.chip.wn{background:var(--wnb);color:var(--wn)}
+.chip.no{background:var(--nob);color:var(--no)}
+.chip.sl{background:var(--slb);color:var(--sl)}
+.chip.mu{background:var(--cream);color:var(--mut)}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;font-weight:700;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr.grp td{background:var(--cream);font-weight:700;font-size:13px;padding:6px 10px}
+.tbl tr.ed td{background:var(--pan)}
+.tbl .note{font-size:13px;color:var(--mut);max-width:300px}
+.tbl tr.chg td{background:color-mix(in srgb,var(--wnb) 55%,transparent)}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--h);color:#fff;font-weight:700;font-size:13px;flex:none}
+.av.lg{width:96px;height:96px;font-size:32px;border-radius:12px}
+.who-cell{display:flex;gap:10px;align-items:center}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px 18px;margin-top:12px}
+.facts div span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.facts div b{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.step{border-top:4px solid var(--line);padding-top:8px;font-size:13px}
+.step b{display:block;font-size:14px}
+.step.done{border-color:var(--ok)}
+.step.now{border-color:var(--wn)}
+.alert{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--wnb);color:var(--ink);border-left:5px solid #f4a72a;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.alert.ok{background:var(--okb);border-color:#47a972}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:18px 0 16px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:10px 14px;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--acc);border-color:var(--red)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left;font-size:13.5px}
+.pill b{display:block;font-size:14px}
+.pill.on{border-color:var(--red);background:var(--nob)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--pan)}
+.tile .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.bar{height:8px;border-radius:4px;background:var(--cream);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.slots{display:grid;gap:12px}
+.slot{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) auto;gap:10px 14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.slot .ctl{display:flex;gap:8px}
+.slot .ctl select:first-child{flex:1}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:7px 13px;font-weight:600;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+.radio{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.radio label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.radio label:has(input:checked){border-color:var(--red);background:var(--nob)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--red);flex:none}
+.sig{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}
+.sig-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.sig-prev{font:600 30px/1.2 Caveat,cursive;min-height:40px;border-bottom:1.5px solid var(--ink);margin-top:8px;padding:0 4px;color:var(--ink)}
+canvas.pad{display:block;width:100%;height:130px;background:#fff;border:1.5px dashed #b9b2a6;border-radius:6px;touch-action:none;cursor:crosshair}
+.sig-date{font-size:13px;color:var(--mut);margin-top:6px}
+.sigtxt{font:600 26px/1.1 Caveat,cursive}
+.sigimg{height:54px;background:#fff;border-radius:4px;border:1px solid var(--line)}
+.disc{border:2px solid var(--red);border-radius:10px;padding:16px 18px;background:var(--nob)}
+.disc h3{color:var(--acc);margin-bottom:6px}
+.disc ol{margin:10px 0;padding-left:0;list-style:none;display:grid;gap:10px}
+.disc li{background:var(--bg);border-radius:8px;padding:10px 12px}
+.disc li p{margin:0 0 8px;font-weight:500}
+.ovl{position:fixed;inset:0;background:#0009;display:grid;place-items:start center;overflow-y:auto;padding:max(3vh,16px) 12px;z-index:20}
+.mdl{background:var(--bg);border-radius:12px;max-width:760px;width:100%;box-shadow:0 10px 40px #0005}
+.mdl-h{background:var(--red);color:#fff;padding:16px 20px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mdl-h button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.mdl-b{padding:18px 20px;display:grid;gap:16px}
+.mdl-f{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.err{color:var(--no);font-weight:600;font-size:13.5px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c1617;color:#fff;padding:11px 18px;border-radius:8px;font-weight:600;font-size:14px;z-index:30;max-width:calc(100vw - 32px)}
+.land{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.plist{display:grid;gap:6px;margin-top:10px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.prow .bt{display:flex;gap:6px}
+.secure{margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.secure div{border-top:3px solid var(--red);padding-top:8px;font-size:14px}
+.wcard{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:var(--pan)}
+.wcard-h{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;padding:14px 16px}
+.wcard-b{border-top:1px solid var(--line);padding:16px;display:grid;gap:14px;background:var(--bg);border-radius:0 0 10px 10px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px 18px}
+.kv>div>span:first-child{display:block;font-size:12.5px;color:var(--mut);font-weight:600}
+.map{display:flex;flex-direction:column;gap:3px;font-size:12.5px;white-space:nowrap}
+.map b{font-variant-numeric:tabular-nums}
+.pct{display:inline-block;min-width:30px;text-align:center;border-radius:4px;padding:1px 5px;font-weight:700;font-variant-numeric:tabular-nums}
+.p1{background:var(--nob);color:var(--no)}
+.p2{background:var(--cream);color:var(--ink)}
+.p3{background:var(--slb);color:var(--sl)}
+.p4{background:var(--okb);color:var(--ok)}
+.mapgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mapgrid div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:13px}
+.ftr{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding-block:18px 30px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.ftr p{max-width:1240px;margin:auto}
+@media(max-width:900px){.land{grid-template-columns:1fr}.secure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.mapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.prof{grid-template-columns:1fr}.av.lg{width:72px;height:72px;font-size:24px}.brand .sub{display:none}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:5px 2px;text-align:right;overflow:hidden}.stack td::before{content:attr(data-l);float:left;margin-right:12px;font-weight:600;color:var(--mut);font-size:12.5px;text-align:left}.stack td .who-cell{justify-content:flex-end}.stack td .map{align-items:flex-end}.stack td.full{display:block;text-align:left}.stack td.full::before{display:none}.stack tr.grp{padding:0}.stack tr.grp td{display:block;text-align:left}.tbl .note{max-width:none}.secure{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.btn,.pill,.tabs button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div id="modal" hidden></div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const LV={TP:0,CP:1,EP:2,HP:3};
+const LVN={TP:'Transition College Prep',CP:'College Prep',EP:'Enriched College Prep',HP:'Honors College Prep'};
+const CORE=['English','Math','Science','Social Studies','Literature / Language'];
+
+/* ---------- people ---------- */
+const TEA={bennett:{n:'L. Bennett',d:'English 7',m:['Reading','Language Usage']},ortiz:{n:'J. Ortiz',d:'English 8',m:['Reading','Language Usage']},shaw:{n:'D. Shaw',d:'Math 7',m:['Math']},lawson:{n:'E. Lawson',d:'Math 8',m:['Math']},park:{n:'N. Park',d:'Science 7',m:['Science']},rhodes:{n:'S. Rhodes',d:'Science 8',m:['Science']},ellis:{n:'C. Ellis',d:'Social Studies 7',m:['Reading']},turner:{n:'M. Turner',d:'Social Studies 8',m:['Reading']},foster:{n:'R. Foster',d:'Literature',m:['Reading']},morales:{n:'Z. Morales',d:'Spanish',m:['Language Usage','Reading']},dubois:{n:'A. Dubois',d:'French',m:['Language Usage','Reading']},hart:{n:'G. Hart',d:'Orchestra',a:'Orchestra',m:['Math','Reading']},okafor:{n:'T. Okafor',d:'Band',a:'Band',m:['Math','Reading']},grant:{n:'L. Grant',d:'Choir',a:'Choir',m:['Math','Reading']},lin:{n:'R. Lin',d:'Visual Art',a:'Art',m:['Math','Reading']},brooks:{n:'K. Brooks',d:'Dance',a:'Dance',m:['Math','Reading']},davis:{n:'R. Davis',d:'PE 7',m:['Math','Reading']},mack:{n:'E. Mack',d:'PE 8',m:['Math','Reading']}};
+const tname=id=>TEA[id]?.n||({ruiz:'P. Ruiz'})[id]||id;
+const AREA_T={Orchestra:'hart',Band:'okafor',Choir:'grant',Art:'lin',Dance:'brooks'};
+const ADM={williams:{n:'Dr. Naima Williams',r:'7th grade counselor',g:7},draper:{n:'Mrs. Meredith Draper',r:'8th grade counselor',g:8},principal:{n:'Ms. Parsons',r:'Principal',dec:1},ap:{n:'Mrs. Jackson',r:'Assistant Principal',dec:1}};
+
+/* ---------- catalog (2026-2027 guides) ---------- */
+const CAT={};
+const C=(id,n,sj,g,t,lv,x={})=>CAT[id]={id,n,sj,g,t,lv,...x};
+const E=(id,n,sj,g,t,lv,ap,x={})=>C(id,n,sj,g,t,lv,{el:1,ap,...x});
+const M=s=>Object.fromEntries(s.split(' ').map(l=>[l,'']));
+C('e8','English 8','English','8','Y',M('CP EP HP TP'));
+C('prealg8','Pre-Algebra','Math','8','Y',M('CP EP HP TP'));
+C('fundalg8','Fundamentals of Algebra','Math','8','Y',M('TP'));
+C('alg8','Algebra 1','Math','8','Y',M('CP EP HP TP'));
+C('geo8','Geometry','Math','8','Y',M('HP'));
+C('ps8','Physical Science 8','Science','8','Y',M('CP EP HP TP'));
+C('amh8','American History','Social Studies','8','Y',M('CP EP TP'));
+C('civ8','Civics & Economics','Social Studies','8','Y',M('HP'));
+C('lit8','Literature 8','Literature / Language','8','Y',M('CP EP HP TP'));
+C('spa8','Spanish 8','Literature / Language','8','Y',M('EP HP'));
+C('fre8','French 8','Literature / Language','8','Y',M('EP HP'));
+C('pcs8','Physical Conditioning for Sports','PE','8','Y',M('EP'));
+C('pcl8','Physical Conditioning for Life','PE','8','Y',M('EP'));
+C('dfit8','Dance Fitness','PE','8','Y',M('EP'));
+C('d8','8 Dance','Dance','8','Y',M('EP'));
+C('advd8','Advanced Dance','Dance','8','Y',M('EP'));
+E('advorch','Advanced Orchestra','Orchestra','8','Y',M('EP'),1);
+E('concorch','Concert Orchestra','Orchestra','8','Y',M('EP'),1);
+E('honorband','Honor Band','Band','8','Y',M('EP'),1);
+E('cadetband','Cadet Band','Band','8','Y',M('EP'),1);
+E('eagleband','Eagle Band','Band','8','Y',M('EP'),1);
+E('treble','Treble Choir','Choir','8','Y',M('EP'),1);
+E('mens',"Men's Choir",'Choir','8','Y',M('EP'),1);
+E('advart8','Advanced Art','Art','8','Y',M('EP'),1);
+E('drawpaint8','Drawing & Painting','Art','8','S',M('EP'),0);
+E('sculpt8','Sculpture & 3D Design','Art','8','S',M('EP'),0);
+E('theatre8','Theatre 8','Theatre & Film','8','S',M('EP'),0);
+E('techth8','Technical Theatre','Theatre & Film','8','Y',M('EP'),0);
+E('film8','Film & Video Production','Theatre & Film','8','S',M('EP'),0);
+E('introrob','Intro to Robotics','Robotics & Engineering','8','Y',M('EP'),0);
+E('applrob','Applied Robotics','Robotics & Engineering','8','Y',M('EP'),0);
+E('advrob','Advanced Robotics Team','Robotics & Engineering','8','Y',M('EP'),0,{note:'$100 fee, 4-5 Saturday meets'});
+E('cde','Code, Design & Engineering','Robotics & Engineering','8','Y',M('EP'),0);
+C('en1','English 1','English','9','Y',{CP:'2001',EP:'2003',HP:'2005'});
+C('alg1','Algebra 1','Math','9','Y',{CP:'2101',EP:'2103'});
+C('geo','Geometry','Math','9','Y',{CP:'2105',EP:'2107',HP:'2109'});
+C('alg2h','Algebra 2','Math','9','Y',{HP:'2117'});
+C('bio','Biology','Science','9','Y',{CP:'2301',EP:'2303',HP:'2305'});
+C('gov','U.S. Government/Economics','Social Studies','9','Y',{CP:'2201',EP:'2203'});
+C('mwh','Modern World History','Social Studies','9','Y',{CP:'2205',EP:'2207',HP:'2209'});
+C('spa1','Spanish 1','Literature / Language','9','Y',{CP:'2433',EP:'2435',HP:'2437'});
+C('spa2','Spanish 2','Literature / Language','9','Y',{EP:'2441',HP:'2443'});
+C('fre1','French 1','Literature / Language','9','Y',{EP:'2403',HP:'2405'});
+C('fre2','French 2','Literature / Language','9','Y',{EP:'2409',HP:'2411'});
+C('ger1','German 1','Literature / Language','9','Y',{EP:'2465',HP:'2467'});
+C('jpn1','Japanese 1','Literature / Language','9','Y',{EP:'2483',HP:'2485'});
+C('chn1','Mandarin Chinese 1','Literature / Language','9','Y',{EP:'2499',HP:'2501'});
+C('pcs9','Physical Conditioning for Sports','PE','9','S',{CP:'2633 / 2634'});
+C('dfit9','Dance Fitness','PE','9','S',{CP:'2637 / 2638'});
+E('bdance','Beginning Dance','Dance','9','Y',{EP:'2743'},1);
+E('idance','Intermediate Dance','Dance','9','Y',{EP:'2745'},1);
+E('adance','Advanced Dance','Dance','9','Y',{HP:'2747'},1);
+E('cfw','Concert Fundamentals Winds','Band','9','Y',{EP:'2701'},1);
+E('cw','Concert Winds','Band','9','Y',{HP:'2703'},1);
+E('sw','Symphonic Winds','Band','9','Y',{HP:'2705'},1);
+E('chamb','Chamber Orchestra','Orchestra','9','Y',{EP:'2719',HP:'2721'},1);
+E('phil','Philharmonia','Orchestra','9','Y',{HP:'2723'},1);
+E('sm','String Machine','Orchestra','9','Y',{HP:'2725'},1);
+E('chor','Choraliers','Choir','9','Y',{EP:'2729',HP:'2731'},1);
+E('ds1','Design Studio 1','Art','9','S',{EP:'2801'},1,{note:'Fall'});
+E('draw1','Drawing 1','Art','9','S',{EP:'2803'},1,{note:'Fall'});
+E('sc1','Sculpture 1','Art','9','S',{EP:'2805'},1,{note:'Fall'});
+E('fib1','Fiber Arts 1','Art','9','S',{EP:'2811'},1,{note:'Fall'});
+E('cer1','Ceramics 1','Art','9','S',{EP:'2831'},1,{note:'Fall'});
+E('ff','Freshman Foundations','Study Support','9','S',{CP:'2629 / 2630'},0);
+E('idt','Intro to Digital Technology','Computer Science','9','S',{EP:'2651 / 2652',HP:'2653 / 2654'},0);
+E('cyber','Cybersecurity','Computer Science','9','S',{EP:'2671',HP:'2673'},0,{note:'Fall'});
+E('ai','Artificial Intelligence','Computer Science','9','S',{EP:'2682',HP:'2684'},0,{note:'Spring'});
+E('ase','Intro to Applied Science & Engineering','Computer Science','9','Y',{EP:'2681',HP:'2683'},0);
+E('debate','Debate','Debate & Journalism','9','S',{EP:'2619',HP:'2621'},0,{note:'Fall'});
+E('journ','Introduction to Journalism','Debate & Journalism','9','S',{EP:'2061',HP:'2063'},0,{note:'Fall'});
+E('photoj','Intro to Photojournalism & Graphic Design','Debate & Journalism','9','S',{EP:'2064',HP:'2066'},0,{note:'Spring'});
+E('musprod','Intro to Music Production','Music & Theatre','9','S',{EP:'2709'},0,{note:'Fall'});
+E('guitar','Beginning/Intermediate Guitar','Music & Theatre','9','S',{EP:'2713 / 2714'},0);
+E('acting','Beginning Acting','Music & Theatre','9','S',{EP:'2755 / 2756'},0);
+E('stage','Introduction to Stagecraft','Music & Theatre','9','S',{EP:'2769 / 2770'},0);
+E('broad','Intro to Broadcast & Video Production','Music & Theatre','9','S',{EP:'2779 / 2780'},0);
+
+/* ---------- students ---------- */
+const STU=[],SID={};
+let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;const pick=a=>a[Math.floor(R()*a.length)];
+function tFor(sj,g,n){const m={English:['bennett','ortiz'],Math:['shaw','lawson'],Science:['park','rhodes'],'Social Studies':['ellis','turner'],PE:['davis','mack']};if(m[sj])return m[sj][g-7];if(sj==='Literature / Language')return /Spanish/.test(n)?'morales':/French/.test(n)?'dubois':'foster';return AREA_T[sj]||'ruiz'}
+const NORM={7:{Math:[228,16],Reading:[216,15],'Language Usage':[216,13],Science:[211,13]},8:{Math:[231,17],Reading:[218,16],'Language Usage':[218,14],Science:[213,13]}};
+const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+function mkMap(g,base){const zb={TP:-1,CP:-.35,EP:.45,HP:1.3}[base];const o={};for(const k in NORM[g]){const [mu,sd]=NORM[g][k];const z=zb+(R()-.5)*1.1;const w=Math.round(mu+z*sd);const gr=Math.round(2+R()*7-(R()<.12?7:0));o[k]={f:w-gr,w,p:Math.max(1,Math.min(99,Math.round(cdf(z)*100)))}}return o}
+function addS(id,first,last,num,grade,hr,cls,par,feat,base){const s={id,first,last,name:first+' '+last,num,grade,hr,par,feat,couns:grade===7?'williams':'draper',cls:cls.map(([sj,n,l,nx])=>({sj,n,l,nx,t:tFor(sj,grade,n)}))};s.map=mkMap(grade,base);STU.push(s);SID[id]=s}
+addS('S1','Maya','Robinson','204517',7,'M108 · R. Foster',[['English','English 7','HP','e8'],['Math','Pre-Algebra','EP','alg8'],['Science','Life Science 7','EP','ps8'],['Social Studies','Medieval History','HP','civ8'],['Literature / Language','Spanish 7','EP','spa8'],['Orchestra','Advanced Orchestra','EP','advorch'],['PE','General Fitness 7','','pcl8']],'Karen Robinson',1,'HP');
+addS('S2','Jonah','Patel','204588',7,'M223 · C. Ellis',[['English','English 7','EP','e8'],['Math','Pre-Algebra','HP','alg8'],['Science','Life Science 7','HP','ps8'],['Social Studies','Medieval History','EP','amh8'],['Literature / Language','Literature 7','EP','lit8'],['Band','Cadet Band','EP','cadetband'],['PE','General Fitness 7','','pcl8']],'Priya Patel',1,'EP');
+addS('S3','Ava','Chen','204602',7,'M204 · N. Park',[['English','English 7','CP','e8'],['Math','Pre-Algebra','CP','prealg8'],['Science','Life Science 7','CP','ps8'],['Social Studies','Medieval History','CP','amh8'],['Literature / Language','French 7','EP','fre8'],['Art','Foundations Art','EP','advart8'],['Dance','7 Dance','EP','d8']],'Wei Chen',1,'CP');
+addS('S4','Elijah','Ward','204631',7,'M123 · L. Bennett',[['English','English 7','TP','e8'],['Math','Pre-Algebra','TP','fundalg8'],['Science','Life Science 7','TP','ps8'],['Social Studies','Medieval History','TP','amh8'],['Literature / Language','Literature 7','TP','lit8'],['Choir',"Men's Choir",'EP','mens'],['PE','General Fitness 7','','pcl8']],'Monique Ward',1,'TP');
+addS('S5','Sofia','Alvarez','198342',8,'M117 · J. Ortiz',[['English','English 8','HP','en1'],['Math','Algebra 1','HP','geo'],['Science','Physical Science 8','HP','bio'],['Social Studies','Civics & Economics','HP','mwh'],['Literature / Language','Spanish 8','HP','spa2'],['Band','Honor Band','EP','sw'],['PE','Phys. Conditioning for Sports','','pcs9']],'Elena Alvarez',1,'HP');
+addS('S6','Marcus','Johnson','198377',8,'M220 · M. Turner',[['English','English 8','EP','en1'],['Math','Algebra 1','EP','geo'],['Science','Physical Science 8','EP','bio'],['Social Studies','American History','EP','gov'],['Literature / Language','Spanish 8','EP','spa2'],['Orchestra','Concert Orchestra','EP','chamb'],['PE','Phys. Conditioning for Life','','dfit9']],'Denise Johnson',1,'EP');
+addS('S7','Lily','Nguyen','198401',8,'M321 · E. Lawson',[['English','English 8','CP','en1'],['Math','Pre-Algebra','CP','alg1'],['Science','Physical Science 8','CP','bio'],['Social Studies','American History','CP','gov'],['Literature / Language','Literature 8','CP','spa1'],['Art','Advanced Art 8','EP','ds1'],['Dance','8 Dance','EP','idance']],'Thu Nguyen',1,'CP');
+addS('S8','Noah','Williams','198455',8,'R316 · S. Rhodes',[['English','English 8','EP','en1'],['Math','Geometry','HP','alg2h'],['Science','Physical Science 8','HP','bio'],['Social Studies','American History','EP','gov'],['Literature / Language','French 8','EP','fre2'],['Choir',"Men's Choir",'EP','chor'],['PE','Phys. Conditioning for Sports','','pcs9']],'James Williams',1,'EP');
+const vary=b=>{if(b==='TP')return 'TP';const k=['CP','EP','HP'];const r=R();const i=k.indexOf(b)+(r<.15?1:r<.3?-1:0);return k[Math.max(0,Math.min(2,i))]};
+const PN=['Angela','Robert','Michelle','David','Lisa','Kevin','Tanya','Brian','Carmen','Andre','Rachel','Omar'];
+const G7=[['Isabella','Moore'],['Caleb','Jackson'],['Zoe','Thompson'],['Mateo','Garcia'],['Harper','Lewis'],['Aiden','Scott'],['Chloe','Kim'],['Gabriel','Reyes']];
+const G8=[['Aaliyah','Henderson'],['Ethan','Wright'],['Grace','Okoye'],['Daniel','Cohen'],['Nia','Coleman'],['Lucas','Rivera'],['Emma','Fischer'],['Isaiah','Bell']];
+const BASES=['TP','CP','CP','EP','EP','EP','HP','HP'];
+G7.forEach(([f,l],k)=>{const b=BASES[k];const L=()=>vary(b);const ml=L();const m=b==='TP'?['Pre-Algebra','TP','fundalg8']:b==='HP'&&R()<.5?['Algebra 1','HP','geo8']:['Pre-Algebra',ml,ml==='CP'?'prealg8':'alg8'];const ss=L();const ll=b==='TP'?['Literature 7','TP','lit8']:pick([['Spanish 7','EP','spa8'],['French 7','EP','fre8'],['Literature 7','EP','lit8']]);const ar=pick([['Orchestra','Advanced Orchestra','EP','advorch'],['Orchestra','Concert Orchestra','EP','concorch'],['Band','Cadet Band','EP','cadetband'],['Band','Honor Band','EP','honorband'],['Choir','Treble Choir','EP','treble'],['Art','Foundations Art','EP','advart8'],['Robotics','Intro to Robotics','EP',null]]);const pe=pick([['PE','General Fitness 7','','pcl8'],['PE','General Fitness 7','','pcs8'],['Dance','7 Dance','EP','d8'],['PE','Dance Fitness','','dfit8']]);
+addS('G7'+k,f,l,String(204700+k*13),7,pick(['M108 · R. Foster','M223 · C. Ellis','M204 · N. Park','M123 · L. Bennett']),[['English','English 7',L(),'e8'],['Math',...m],['Science','Life Science 7',L(),'ps8'],['Social Studies','Medieval History',ss,ss==='HP'?'civ8':'amh8'],['Literature / Language',...ll],ar,pe],pick(PN)+' '+l,0,b)});
+G8.forEach(([f,l],k)=>{const b=BASES[k];const L=()=>vary(b);const ml=L();const m=b==='TP'?['Fundamentals of Algebra','TP','alg1']:b==='HP'?(R()<.5?['Geometry','HP','alg2h']:['Algebra 1','HP','geo']):ml==='CP'?['Pre-Algebra','CP','alg1']:['Algebra 1',ml,'geo'];const ss=L();const ll=b==='TP'?['Literature 8','TP','spa1']:pick([['Spanish 8',b==='HP'?'HP':'EP','spa2'],['French 8','EP','fre2'],['Literature 8',L(),'spa1']]);const ar=pick([['Band','Honor Band','EP','sw'],['Band','Cadet Band','EP','cw'],['Orchestra','Concert Orchestra','EP','chamb'],['Orchestra','Advanced Orchestra','EP','phil'],['Choir','Treble Choir','EP','chor'],['Art','Advanced Art 8','EP','ds1'],['Robotics','Applied Robotics','EP',null]]);const pe=pick([['PE','Phys. Conditioning for Life','','dfit9'],['PE','Phys. Conditioning for Sports','','pcs9'],['Dance','8 Dance','EP','idance']]);
+addS('G8'+k,f,l,String(198500+k*17),8,pick(['M117 · J. Ortiz','M220 · M. Turner','M321 · E. Lawson','R316 · S. Rhodes']),[['English','English 8',L(),'en1'],['Math',...m],['Science','Physical Science 8',L(),'bio'],['Social Studies',ss==='HP'?'Civics & Economics':'American History',ss,ss==='HP'?'mwh':'gov'],['Literature / Language',...ll],ar,pe],pick(PN)+' '+l,0,b)});
+const FEAT=STU.filter(s=>s.feat);
+
+/* ---------- helpers ---------- */
+const ck=c=>c.t+'|'+c.n+'|'+c.l;
+const fitLevel=(id,l)=>{const ks=Object.keys(CAT[id].lv).sort((a,b)=>LV[a]-LV[b]);if(ks.includes(l))return l;if(!l||l==='TP')return ks.includes('CP')?'CP':ks[0];const lo=ks.filter(k=>LV[k]<=LV[l]);return lo.length?lo[lo.length-1]:ks[0]};
+const lows=id=>Object.keys(CAT[id].lv).sort((a,b)=>LV[a]-LV[b])[0];
+const defRec=(s,i)=>{const c=s.cls[i];return{c:c.nx,l:fitLevel(c.nx,c.l)}};
+const getRec=(s,i)=>({comm:false,pub:'',int:'',...defRec(s,i),...(S.recs[s.id+'|'+i]||{})});
+const isSub=(s,i)=>!!S.sub[ck(s.cls[i])];
+const recRows=s=>s.cls.map((c,i)=>({c,i})).filter(x=>x.c.nx);
+const num=(id,l)=>CAT[id].lv[l]||'';
+const lvB=l=>l?`<span class="lv lv-${l}" title="${LVN[l]}">${l}</span>`:'';
+const numB=(id,l)=>num(id,l)?`<span class="num">${esc(num(id,l))}</span>`:'';
+const AVC=['#9d2235','#4c768e','#007886','#5a0207','#002e53','#7d0a1c'];
+const av=(s,lg)=>{const h=[...s.name].reduce((a,c)=>a+c.charCodeAt(0),0);return `<span class="av${lg?' lg':''}" style="--h:${AVC[h%AVC.length]}" aria-label="Photo placeholder for ${esc(s.name)}">${esc(s.first[0]+s.last[0])}</span>`};
+const artsRec=s=>recRows(s).filter(x=>!CORE.includes(x.c.sj)&&x.c.sj!=='PE'&&isSub(s,x.i)).map(x=>getRec(s,x.i).c);
+const pickSt=(s,c)=>artsRec(s).includes(c)?'rec':CAT[c].ap?(S.er[s.id+'|'+c]?.st||'pending'):'ok';
+const slotDefs=p=>p==='2Y'?[['Y','Year-long elective 1'],['Y','Year-long elective 2']]:[['Y','Year-long elective'],['S','Semester elective 1'],['S','Semester elective 2']];
+const getEl=s=>S.el[s.id]||{plan:'2Y',p:[],alt:null};
+function elInfo(s){const el=getEl(s);const sl=slotDefs(el.plan);const ps=sl.map((_,k)=>el.p[k]).filter(x=>x&&x.c);const st=ps.map(x=>pickSt(s,x.c));if(ps.length<sl.length)return{done:false,t:ps.length?'Incomplete':'Not started',k:'mu'};if(st.includes('declined'))return{done:false,t:'Choose a replacement',k:'no'};if(st.includes('pending'))return{done:true,t:'Waiting on teacher approval',k:'wn'};return{done:true,t:'Complete',k:'ok'}}
+const recsDone=s=>{const r=recRows(s);return[r.filter(x=>isSub(s,x.i)).length,r.length]};
+const canEditEl=s=>!S.ap[s.id]||!!S.un[s.id];
+const addAlert=(sid,m)=>{(S.al[sid]=S.al[sid]||[]).unshift({m,at:today()})};
+const pctB=p=>`<span class="pct ${p<25?'p1':p<50?'p2':p<75?'p3':'p4'}">${p}</span>`;
+const okSig=sg=>sg&&(sg.type==='typed'||/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sg.img||''));
+const sigShow=sg=>!okSig(sg)?'':sg.type==='typed'?`<span class="sigtxt">${esc(sg.name)}</span>`:`<img class="sigimg" src="${sg.img}" alt="Drawn signature">`;
+
+/* ---------- state ---------- */
+const KEY='wa-reg-demo-v4';
+function seedState(){
+ const S={p:null,recs:{},sub:{},el:{},er:{},ap:{},wv:{},rq:[],al:{},un:{},ui:{}};
+ STU.forEach(s=>s.cls.forEach(c=>{if(c.nx&&!(c.t==='shaw'||(c.t==='brooks'&&s.grade===7)))S.sub[ck(c)]='Nov 20, 2026'}));
+ S.recs['S2|0']={c:'e8',l:'HP',comm:true,pub:"Jonah's essays this year are consistently strong. He is ready for Honors.",int:'Discussed with his mother at the November conference.',at:'Nov 19, 2026'};
+ S.recs['S1|5']={c:'advorch',l:'EP',pub:'Keep practicing scales over the summer.'};
+ S.recs['S6|1']={c:'geo',l:'EP',pub:'Marcus earned solid B grades this year. EP Geometry is the best fit.',int:'Several missing homework assignments in Q2.'};
+ S.recs['S7|0']={c:'en1',l:'EP',comm:true,pub:"Lily's writing grew a lot this year. I think she will do well in EP.",int:'Talked with Lily and Mrs. Nguyen by phone Dec 2.',at:'Dec 2, 2026'};
+ S.recs['S5|1']={c:'geo',l:'HP',pub:'Excellent work all year.'};
+ S.el.S1={plan:'1Y2S',p:[{c:'advorch',l:'EP'},{c:'theatre8',l:'EP'},{c:'film8',l:'EP'}],alt:{c:'drawpaint8',l:'EP'}};
+ S.el.S2={plan:'2Y',p:[{c:'honorband',l:'EP'},{c:'cde',l:'EP'}],alt:{c:'advrob',l:'EP'}};S.er['S2|honorband']={st:'pending',at:'Nov 24, 2026'};
+ S.el.S3={plan:'2Y',p:[{c:'advart8',l:'EP'}],alt:null};
+ S.el.S5={plan:'1Y2S',p:[{c:'sw',l:'HP'},{c:'cyber',l:'EP'},{c:'ai',l:'EP'}],alt:{c:'debate',l:'EP'}};
+ S.el.S6={plan:'1Y2S',p:[{c:'chamb',l:'EP'},{c:'idt',l:'EP'},{c:'debate',l:'EP'}],alt:{c:'journ',l:'EP'}};
+ S.el.S7={plan:'1Y2S',p:[{c:'ase',l:'EP'},{c:'ds1',l:'EP'},{c:'photoj',l:'EP'}],alt:{c:'journ',l:'EP'}};
+ S.el.S8={plan:'1Y2S',p:[{c:'chor',l:'EP'},{c:'cer1',l:'EP'},{c:'ff',l:'CP'}],alt:{c:'stage',l:'EP'}};S.er['S8|cer1']={st:'pending',at:'Dec 1, 2026'};
+ S.ap.S5={st:'approved',by:'Elena Alvarez',sig:{type:'typed',name:'Elena Alvarez'},at:'Nov 30, 2026'};
+ S.ap.S6={st:'approved',by:'Denise Johnson',sig:{type:'typed',name:'Denise Johnson'},at:'Dec 1, 2026'};
+ S.ap.S7={st:'reapprove',by:'Thu Nguyen',sig:{type:'typed',name:'Thu Nguyen'},at:'Nov 22, 2026'};
+ S.al.S7=[{m:'J. Ortiz changed the English recommendation to English 1 EP (2003) after you approved. Please review and approve again.',at:'Dec 2, 2026'}];
+ S.wv.S6={i:1,from:{c:'geo',l:'EP'},to:{c:'geo',l:'HP'},acks:[1,1,1,1],stu:'Marcus Johnson',par:{type:'typed',name:'Denise Johnson'},at:'Dec 1, 2026',st:'pending'};
+ S.rq.push({id:'r1',sid:'S5',to:'t:lawson',i:1,m:'Could I take Geometry HP and Algebra 2 HP at the same time? I would like to talk about it.',at:'Dec 2, 2026',st:'open'});
+ seed=99;
+ STU.filter(s=>!s.feat).forEach(s=>{const g=String(s.grade+1);const r=R();if(s.grade===7&&r<.45)return;const pool=Object.values(CAT).filter(c=>c.el&&c.g===g);const ar=recRows(s).filter(x=>!CORE.includes(x.c.sj)&&x.c.sj!=='PE').map(x=>x.c.nx).filter(c=>CAT[c].el&&CAT[c].t==='Y');const yr=pool.filter(c=>c.t==='Y'&&!c.ap),sm=pool.filter(c=>c.t==='S'&&!c.ap);const first=ar[0]||pick(yr).id;const plan=R()<.5?'2Y':'1Y2S';let p;if(plan==='2Y'){const yp=yr.filter(c=>c.id!==first);let sec=yp.length?pick(yp).id:null;if(!sec||R()<.3){const ap=pool.filter(c=>c.ap&&c.t==='Y'&&c.id!==first);sec=pick(ap).id;S.er[s.id+'|'+sec]={st:'pending',at:'Nov 26, 2026'}}p=[first,sec]}else{const a=pick(sm).id;let b=pick(sm.filter(c=>c.id!==a)).id;p=[first,a,b]}S.el[s.id]={plan,p:p.map(c=>({c,l:lows(c)})),alt:null};if(s.grade===8&&R()<.5){const pr=s.par;S.ap[s.id]={st:'approved',by:pr,sig:{type:'typed',name:pr},at:'Nov 29, 2026'}}});
+ return S}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.recs)S=seedState();
+S.ui=S.ui||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3600)};
+
+/* ---------- signature ---------- */
+function sigBox(p,label){const m=(S.ui.sm||{})[p]||'type';const t=(S.ui.sig||{})[p]||'';
+ return `<div class="sig"><div class="sig-h"><span class="lbl" style="margin:0">${label}</span><div class="seg" role="group" aria-label="Signature method"><button type="button" class="${m==='type'?'on':''}" data-a="sigm" data-p="${p}" data-m="type">Type</button><button type="button" class="${m==='draw'?'on':''}" data-a="sigm" data-p="${p}" data-m="draw">Draw</button></div></div>
+ ${m==='type'?`<input id="sig-${p}" class="inp" data-in="sig.${p}" value="${esc(t)}" placeholder="Type your full name" autocomplete="name"><div class="sig-prev" id="sigpv-${p}" aria-hidden="true">${esc(t)}</div>`:`<canvas class="pad" id="pad-${p}" data-p="${p}" aria-label="Draw your signature"></canvas><button type="button" class="link" data-a="sigclr" data-p="${p}">Clear</button>`}
+ <div class="sig-date">Date: ${today()}</div></div>`}
+function getSig(p){const m=(S.ui.sm||{})[p]||'type';if(m==='type'){const v=((S.ui.sig||{})[p]||'').trim();return v?{type:'typed',name:v}:null}const st=(S.ui.ink||{})[p];return st?{type:'drawn',img:st}:null}
+function initPads(){document.querySelectorAll('canvas.pad').forEach(cv=>{if(cv._i)return;cv._i=1;const p=cv.dataset.p;const b=cv.getBoundingClientRect();const d=devicePixelRatio||1;cv.width=b.width*d;cv.height=b.height*d;const x=cv.getContext('2d');x.scale(d,d);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1c1617';const st=(S.ui.ink||{})[p];if(st){const im=new Image();im.onload=()=>x.drawImage(im,0,0,b.width,b.height);im.src=st}let on=false;const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};cv.onpointerdown=e=>{on=true;cv.setPointerCapture(e.pointerId);const q=pt(e);x.beginPath();x.moveTo(q.x,q.y)};cv.onpointermove=e=>{if(!on)return;const q=pt(e);x.lineTo(q.x,q.y);x.stroke()};cv.onpointerup=()=>{if(!on)return;on=false;(S.ui.ink=S.ui.ink||{})[p]=cv.toDataURL('image/png');save()}})}
+
+/* ---------- header / landing ---------- */
+function header(){const o=(v,t)=>`<option value="${v}"${S.p===v?' selected':''}>${esc(t)}</option>`;
+ return `<header class="top"><div class="top-in"><div class="brand"><div class="wm">WOODWARD<br>ACADEMY</div><div class="sub">Middle School course registration</div></div>
+ <div class="who"><label for="persona">Viewing as</label><select id="persona" data-c="persona">${o('','Sign-in screen')}
+ <optgroup label="Students">${FEAT.map(s=>o('stu:'+s.id,s.name+' · rising '+(s.grade+1)+'th')).join('')}</optgroup>
+ <optgroup label="Parents">${FEAT.map(s=>o('par:'+s.id,s.par+' (parent of '+s.first+')')).join('')}</optgroup>
+ <optgroup label="Teachers">${Object.entries(TEA).map(([k,t])=>o('tea:'+k,t.n+' · '+t.d)).join('')}</optgroup>
+ <optgroup label="Administration">${Object.entries(ADM).map(([k,a])=>o('adm:'+k,a.n+' · '+a.r)).join('')}</optgroup></select>
+ <button class="rst" data-a="reset" type="button">Reset demo</button></div></div></header><div class="hash"></div>`}
+function landing(){
+ return `<h1>Sign in to course registration</h1><p class="mut" style="max-width:62ch">Choose who to sign in as. In this demo anyone can switch roles from the menu at the top.</p>
+ <div class="land"><div class="card"><h2>Students and families</h2><div class="plist">${FEAT.map(s=>`<div class="prow"><span class="who-cell">${av(s)}<span><b>${esc(s.name)}</b><br><span class="sm mut">Rising ${s.grade+1}th</span></span></span><span class="bt"><button class="btn s gh" data-a="as" data-v="stu:${s.id}">Student</button><button class="btn s gh" data-a="as" data-v="par:${s.id}">Parent</button></span></div>`).join('')}</div></div>
+ <div class="card"><h2>Teachers</h2><div class="plist">${Object.entries(TEA).map(([k,t])=>`<div class="prow"><span><b>${t.n}</b> <span class="sm mut">${t.d}</span></span><button class="btn s gh" data-a="as" data-v="tea:${k}">Sign in</button></div>`).join('')}</div></div>
+ <div class="card"><h2>Administration</h2><div class="plist">${Object.entries(ADM).map(([k,a])=>`<div class="prow"><span><b>${a.n}</b><br><span class="sm mut">${a.r}${a.dec?' · reviews waivers':''}</span></span><button class="btn s gh" data-a="as" data-v="adm:${k}">Sign in</button></div>`).join('')}</div></div></div>
+ <div class="sec"><h2>How secure sign-in would work</h2><div class="secure"><div><b>School single sign-on</b><br>Everyone signs in with their Woodward Microsoft or Google account, with the school's existing two-step verification. No new passwords.</div><div><b>Rosters decide access</b><br>Each night the portal copies class rosters from Veracross. A teacher only sees students in sections they teach, checked on the server for every request.</div><div><b>Families see only their own</b><br>Parents sign in through their Veracross parent account and see only their own children. Students see only themselves.</div><div><b>Every change is logged</b><br>Recommendations, approvals, waivers and decisions are recorded with who made them and when.</div></div></div>`}
+
+/* ---------- student page ---------- */
+function studentPage(s,mode){
+ const g=s.grade+1,rows=recRows(s),[dn,tot]=recsDone(s),ei=elInfo(s),ap=S.ap[s.id],wv=S.wv[s.id],us=g===9;
+ const apDone=ap?.st==='approved',ready=dn===tot&&ei.done&&apDone;
+ const steps=[['Teacher recommendations',dn===tot,`${dn} of ${tot} in`],['Electives',ei.done&&ei.k==='ok',ei.t],['Parent approval',apDone,ap?(apDone?'Approved '+ap.at:'Needs approval again'):'Not yet'],['Ready for scheduling',ready,ready?'Sent to '+ADM[s.couns].n.replace(/^(Dr\.|Mrs\.) /,'$1 '):'Not yet']];
+ const firstOpen=steps.findIndex(x=>!x[1]);
+ const al=(S.al[s.id]||[]).slice(0,3);
+ const alerts=mode==='admin'?'':al.map((a,k)=>`<div class="alert${/approved|submitted/i.test(a.m)&&!/again/.test(a.m)?' ok':''}"><span><b>${esc(a.at)}</b> · ${esc(a.m)}</span><button class="link" data-a="dis" data-s="${s.id}" data-k="${k}">Dismiss</button></div>`).join('');
+ const rqOpen=(i)=>S.rq.find(r=>r.sid===s.id&&r.i===i&&r.st==='open');
+ const recTbl=rows.map((x,n)=>{const sub=isSub(s,x.i),r=getRec(s,x.i),grpHead=(n===0?`<tr class="grp"><td colspan="${us?7:6}">Core classes</td></tr>`:'')+(x.c.sj!==rows[n-1]?.c.sj&&!CORE.includes(x.c.sj)&&CORE.includes(rows[n-1]?.c.sj)?`<tr class="grp"><td colspan="${us?7:6}">Arts and PE</td></tr>`:'');
+  const w=wv&&wv.i===x.i?`<div class="sm" style="margin-top:4px"><span class="chip ${wv.st==='approved'?'ok':wv.st==='denied'?'no':'wn'}">Waiver ${wv.st==='pending'?'requested':wv.st}: ${esc(CAT[wv.to.c].n)} ${wv.to.l}${num(wv.to.c,wv.to.l)?' ('+num(wv.to.c,wv.to.l)+')':''}</span></div>`:'';
+  const isArt=!CORE.includes(x.c.sj)&&x.c.sj!=='PE'&&CAT[r.c].el;
+  const act=mode==='student'&&ap&&sub?(rqOpen(x.i)?'<span class="chip wn">Change requested</span>':`<button class="link" data-a="rqopen" data-s="${s.id}" data-i="${x.i}">Request change</button>`):'';
+  return grpHead+`<tr><td data-l="Subject"><b>${esc(x.c.sj)}</b></td>${sub?`<td data-l="Course">${esc(CAT[r.c].n)}${isArt?'<div class="sm mut">Counts as an elective if chosen below</div>':''}${w}</td>${us?`<td data-l="Course no.">${numB(r.c,r.l)||'<span class="mut">—</span>'}</td>`:''}<td data-l="Level">${lvB(r.l)||'—'}</td>`:`<td data-l="Course" colspan="${us?3:2}"><span class="chip mu">Waiting on teacher</span></td>`}<td data-l="Teacher">${esc(tname(x.c.t))}</td><td data-l="Teacher note" class="note">${sub&&r.pub?esc(r.pub):''}${mode==='admin'&&r.int?`<div style="margin-top:4px"><span class="chip sl">Internal</span> ${esc(r.int)}</div>`:''}</td>${act?`<td data-l="">${act}</td>`:'<td class="full"></td>'}</tr>`}).join('');
+ const cur=s.cls.map(c=>`<tr><td data-l="Subject">${esc(c.sj)}</td><td data-l="Course">${esc(c.n)}</td><td data-l="Level">${lvB(c.l)||'<span class="mut">—</span>'}</td><td data-l="Teacher">${esc(tname(c.t))}</td></tr>`).join('');
+ return `${mode==='admin'?`<button class="link" data-a="back">← All students</button><div style="height:10px"></div>`:''}${alerts}
+ <div class="card"><div class="prof">${av(s,1)}<div><div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center"><h1>${esc(s.name)}</h1>${mode==='parent'?`<span class="chip sl">Parent view · ${esc(s.par)}</span>`:mode==='admin'?'<span class="chip sl">Staff view · includes internal notes</span>':''}</div>
+ <div class="facts"><div><span>Grade</span><b>${s.grade}th → rising ${g}th</b></div><div><span>Homeroom</span><b>${esc(s.hr)}</b></div><div><span>Counselor</span><b>${ADM[s.couns].n}</b></div><div><span>Student ID</span><b class="num">${esc(s.num)}</b></div></div></div></div>
+ <div class="steps">${steps.map((x,k)=>`<div class="step ${x[1]?'done':k===firstOpen?'now':''}"><b>${x[1]?'✓ ':''}${x[0]}</b><span class="mut">${esc(x[2])}</span></div>`).join('')}</div></div>
+ <section class="sec"><div class="sec-h"><h2>Recommended classes for next year</h2><span class="sm mut">${us?'Upper School course numbers shown. ':''}Set by your current teachers. Read only.</span></div>
+ <div class="scroll"><table class="tbl stack"><thead><tr><th>Subject</th><th>Course</th>${us?'<th>Course no.</th>':''}<th>Level</th><th>Teacher</th><th>Teacher note</th><th></th></tr></thead><tbody>${recTbl}</tbody></table></div></section>
+ ${electives(s,mode)}
+ ${mode==='parent'?approval(s)+waiverCard(s):''}
+ ${mode!=='parent'&&wv?waiverStatus(s):''}
+ <section class="sec"><div class="sec-h"><h2>Current classes</h2><span class="sm mut">This year</span></div><div class="scroll"><table class="tbl stack"><thead><tr><th>Subject</th><th>Course</th><th>Level</th><th>Teacher</th></tr></thead><tbody>${cur}</tbody></table></div></section>`}
+
+function stChip(s,c){const st=pickSt(s,c);const t=tname(AREA_T[CAT[c].sj]);return st==='rec'?'<span class="chip ok">Recommended by teacher</span>':st==='approved'?`<span class="chip ok">Approved by ${esc(t)}</span>`:st==='pending'?`<span class="chip wn">Pending approval · ${esc(t)}</span>`:st==='declined'?'<span class="chip no">Not approved, choose another</span>':'<span class="chip mu">Open enrollment</span>'}
+function electives(s,mode){
+ const g=String(s.grade+1),el=getEl(s),us=g==='9',edit=mode==='student'&&canEditEl(s),sl=slotDefs(el.plan),ei=elInfo(s);
+ const pool=Object.values(CAT).filter(c=>c.el&&c.g===g);
+ const ar=artsRec(s);
+ const hint=ar.length?`<div class="alert ok" style="margin:0 0 12px"><span>${ar.map(c=>`<b>${esc(CAT[c].n)}</b>`).join(', ')} ${ar.length>1?'were':'was'} recommended by your teacher. Choose it below to keep it in your schedule.</span></div>`:'';
+ const opts=(term,cur,excl)=>{const by={};pool.filter(c=>(!term||c.t===term)&&(!excl.includes(c.id)||c.id===cur)).forEach(c=>(by[c.sj]=by[c.sj]||[]).push(c));return `<option value="">Choose a course</option>`+Object.entries(by).map(([k,a])=>`<optgroup label="${esc(k)}">${a.map(c=>`<option value="${c.id}"${c.id===cur?' selected':''}>${esc(c.n)}${us?' · '+esc(num(c.id,lows(c.id))):''}${c.note?' · '+esc(c.note):''}${c.ap&&!ar.includes(c.id)?' · needs approval':''}</option>`).join('')}</optgroup>`).join('')};
+ const lvSel=(k,x)=>{const ks=Object.keys(CAT[x.c].lv);return ks.length>1?`<select class="inp" style="width:auto" data-c="plv" data-i="${k}" aria-label="Level">${ks.map(l=>`<option${l===x.l?' selected':''}>${l}</option>`).join('')}</select>`:lvB(x.l)};
+ const chosen=el.p.filter(Boolean).map(x=>x.c).concat(el.alt?[el.alt.c]:[]);
+ let body;
+ if(edit){body=`<div class="radio" role="radiogroup" aria-label="Elective plan"><label><input type="radio" name="plan" value="2Y" data-c="plan"${el.plan==='2Y'?' checked':''}> Two year-long electives</label><label><input type="radio" name="plan" value="1Y2S" data-c="plan"${el.plan==='1Y2S'?' checked':''}> One year-long + two semester electives</label></div>
+  <div class="slots">${sl.map(([t,lab],k)=>{const x=el.p[k];return `<div class="slot"><div><b>${lab}</b><div class="sm mut">${t==='Y'?'Full year':'One semester'}</div></div><div class="ctl"><select class="inp" data-c="pick" data-i="${k}" aria-label="${lab}">${opts(t,x?.c,chosen)}</select>${x?.c?lvSel(k,x):''}</div><div>${x?.c?`${us?numB(x.c,x.l)+' ':''}${stChip(s,x.c)}`:''}</div></div>`}).join('')}
+  <div class="slot"><div><b>Alternate</b><div class="sm mut">Used if a choice is full</div></div><div class="ctl"><select class="inp" data-c="alt" aria-label="Alternate elective">${opts('',el.alt?.c,chosen)}</select></div><div>${el.alt?.c?`${us?numB(el.alt.c,el.alt.l)+' ':''}${stChip(s,el.alt.c)}`:''}</div></div></div>
+  <p class="sm mut" style="margin-top:10px">Choices save automatically. Courses marked “needs approval” go to that teacher, and you'll see the result here.</p>`}
+ else{const list=sl.map(([t,lab],k)=>[lab,el.p[k]]).concat([['Alternate',el.alt]]);
+  body=`<div class="scroll"><table class="tbl stack"><thead><tr><th>Choice</th><th>Course</th>${us?'<th>Course no.</th>':''}<th>Level</th><th>Status</th></tr></thead><tbody>${list.map(([lab,x])=>`<tr><td data-l="Choice"><b>${lab}</b></td>${x?.c?`<td data-l="Course">${esc(CAT[x.c].n)}</td>${us?`<td data-l="Course no.">${numB(x.c,x.l)}</td>`:''}<td data-l="Level">${lvB(x.l)}</td><td data-l="Status">${stChip(s,x.c)}</td>`:`<td data-l="Course" colspan="${us?4:3}"><span class="mut">Not chosen yet</span></td>`}</tr>`).join('')}</tbody></table></div>
+  ${mode==='student'&&!canEditEl(s)?(S.rq.find(r=>r.sid===s.id&&r.i===-1&&r.st==='open')?'<p><span class="chip wn">Change request sent to your counselor</span></p>':`<p class="sm mut" style="margin-top:10px">Your parent approved this plan, so electives are locked. <button class="link" data-a="rqopen" data-s="${s.id}" data-i="-1">Request a change from your counselor</button></p>`):''}`}
+ return `<section class="sec"><div class="sec-h"><h2>Electives</h2><span class="chip ${ei.k}">${ei.t}</span></div><div class="card">${edit?hint:''}<p class="mut sm" style="margin-top:0">Choose two year-long electives, or one year-long and two semester electives, plus one alternate.</p>${body}</div></section>`}
+
+function approval(s){
+ const ap=S.ap[s.id],[dn,tot]=recsDone(s),ei=elInfo(s);
+ if(ap?.st==='approved')return `<section class="sec"><h2 style="margin-bottom:10px">Parent approval</h2><div class="card"><p style="margin-top:0"><span class="chip ok">✓ Approved ${esc(ap.at)}</span></p><p>${sigShow(ap.sig)}</p><p class="sm mut">${esc(ap.by)} · The plan is locked. Your child can ask a teacher or counselor for a change. If anything changes, you will be asked to approve again.</p></div></section>`;
+ const block=[];if(dn<tot)block.push(`Waiting on ${tot-dn} teacher recommendation${tot-dn>1?'s':''}.`);if(!ei.done)block.push(ei.k==='no'?'An elective was not approved. Your child needs to choose a replacement.':'Your child has not finished choosing electives.');
+ return `<section class="sec"><h2 style="margin-bottom:10px">${ap?.st==='reapprove'?'Approve the updated plan':'Parent approval'}</h2><div class="card">${ap?.st==='reapprove'?'<div class="alert" style="margin-top:0"><span>Something changed after you approved on '+esc(ap.at)+'. Review the updates at the top of this page, then approve again.</span></div>':''}
+ ${block.length?`<p style="margin-top:0"><b>Not ready to approve yet.</b></p><ul style="margin:0;padding-left:20px">${block.map(b=>`<li>${b}</li>`).join('')}</ul>`:`<label class="chk"><input type="checkbox" id="apok"${S.ui.apok?' checked':''} data-c="apok"> <span>I have reviewed my child's recommended classes and elective choices above and approve this plan for next year.</span></label><div style="max-width:520px;margin-top:12px">${sigBox('ap','Parent signature')}</div><p class="err" id="aperr"></p><button class="btn" data-a="approve" data-s="${s.id}">Approve plan</button>`}</div></section>`}
+
+function waiverCard(s){const wv=S.wv[s.id];
+ if(wv&&wv.st!=='denied')return waiverStatus(s,1);
+ const ok=waiverRows(s).length>0;
+ return `<section class="sec"><h2 style="margin-bottom:10px">Academic waiver</h2><div class="card"><p style="margin-top:0">If you would like your child to take a higher level than recommended in <b>one</b> class, you may request a waiver. Principal Parsons and Assistant Principal Jackson review each request.</p>${wv?.st==='denied'?'<p><span class="chip no">Your earlier request was denied</span> You may submit a request for a different class.</p>':''}<button class="btn gh" data-a="wopen" data-s="${s.id}"${ok?'':' disabled'}>Request a waiver</button>${ok?'':'<p class="sm mut">Available once core recommendations are in.</p>'}</div></section>`}
+function waiverStatus(s,parent){const wv=S.wv[s.id];const c=s.cls[wv.i];
+ return `<section class="sec"><h2 style="margin-bottom:10px">Academic waiver</h2><div class="card"><p style="margin-top:0"><span class="chip ${wv.st==='approved'?'ok':wv.st==='denied'?'no':'wn'}">${wv.st==='pending'?'Waiting for Principal review':wv.st==='approved'?'Approved':'Denied'}</span> <span class="sm mut">Submitted ${esc(wv.at)}</span></p>
+ <div class="kv"><div><span>Subject</span>${esc(c.sj)}</div><div><span>Recommended</span>${esc(CAT[wv.from.c].n)} ${lvB(wv.from.l)} ${numB(wv.from.c,wv.from.l)}</div><div><span>Requested</span>${esc(CAT[wv.to.c].n)} ${lvB(wv.to.l)} ${numB(wv.to.c,wv.to.l)}</div></div>
+ ${wv.dec?`<p style="margin-bottom:0"><b>${esc(wv.dec.by)}:</b> ${esc(wv.dec.cm||'No comments.')}</p>`:''}${parent&&wv.st==='pending'?`<p style="margin-bottom:0"><button class="link" data-a="wdraw" data-s="${s.id}">Withdraw request</button></p>`:''}</div></section>`}
+
+/* ---------- waiver modal ---------- */
+const waiverRows=s=>{const g=String(s.grade+1);return recRows(s).filter(x=>CORE.includes(x.c.sj)&&isSub(s,x.i)).map(x=>{const r=getRec(s,x.i);const o=Object.values(CAT).filter(c=>c.g===g&&c.sj===x.c.sj&&!c.el).flatMap(c=>Object.keys(c.lv).filter(l=>l!=='TP'&&LV[l]>LV[r.l]).map(l=>({c:c.id,l})));return{...x,r,o}}).filter(x=>x.o.length)};
+const DISC=['We understand the student or parent request to drop the course will be honored through the posted drop/add at the end of the first two learning cycles. The course that the student would change into would be the course originally recommended.','We understand that transition to another course may not be seamless and stress-free. The student will be required to make up missed work. Different texts may be required. A schedule change affecting other classes and teachers may be necessary.','After the first two learning cycles, the student is committed to the waivered course until the semester is over.'];
+function waiverModal(){const s=SID[S.ui.ws];const w=S.ui.w;const rows=waiverRows(s);const row=rows.find(x=>String(x.i)===String(w.i));
+ return `<div class="ovl" data-a="mbg"><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="wvt"><div class="mdl-h"><div><h2 id="wvt">Academic Waiver for Level Change</h2><div class="sm" style="opacity:.9">Woodward Academy Middle School · 2026-2027</div></div><button data-a="mclose" aria-label="Close">×</button></div>
+ <div class="mdl-b"><div><p style="margin-top:0">Placing students into classes where they can grow, find success, and be appropriately challenged without being overwhelmed is our goal. We realize that while the goal of the school and parents may be the same, each may have a different idea on how to accomplish this goal.</p><p>If you would like your child to take a course at a higher level than what was recommended, complete this request by <b>May 8</b>. It goes to the grade-level counselor and is reviewed by Principal Parsons and Assistant Principal Jackson, who may approve the change of level for <b>one course</b>. The drop/add date is at the end of two cycles of learning in September.</p></div>
+ <div class="g2"><div><span class="lbl">Student name</span><div class="inp" style="background:var(--pan)">${esc(s.name)}</div></div><div><span class="lbl">Grade level next year</span><div class="inp" style="background:var(--pan)">${s.grade+1}th</div></div>
+ <div><label class="lbl" for="w-i">Course recommended</label><select id="w-i" class="inp" data-c="wi"><option value="">Choose a class</option>${rows.map(x=>`<option value="${x.i}"${String(x.i)===String(w.i)?' selected':''}>${esc(x.c.sj)}: ${esc(CAT[x.r.c].n)} ${x.r.l}${num(x.r.c,x.r.l)?' ('+num(x.r.c,x.r.l)+')':''}</option>`).join('')}</select></div>
+ <div><label class="lbl" for="w-to">Course requested (higher level)</label><select id="w-to" class="inp" data-c="wto"${row?'':' disabled'}><option value="">${row?'Choose a level':'Choose a class first'}</option>${row?row.o.map(o=>`<option value="${o.c}|${o.l}"${w.to===o.c+'|'+o.l?' selected':''}>${esc(CAT[o.c].n)} ${o.l}${num(o.c,o.l)?' ('+num(o.c,o.l)+')':''}</option>`).join(''):''}</select></div></div>
+ ${row&&row.r.pub?`<p class="sm" style="margin:0"><b>${esc(tname(row.c.t))}'s note:</b> ${esc(row.r.pub)}</p>`:''}
+ <div class="disc"><h3>Please read carefully before you submit</h3><p style="margin:0">By submitting this waiver, the student and parent agree to each of the following. Check each box to confirm.</p><ol>${DISC.map((d,k)=>`<li><p>${k+1}. ${d}</p><label class="chk"><input type="checkbox" data-c="wack" data-k="${k}"${w.acks[k]?' checked':''}> I understand</label></li>`).join('')}</ol>
+ <label class="chk" style="font-weight:700"><input type="checkbox" data-c="wack" data-k="3"${w.acks[3]?' checked':''}> I have read and understand this waiver disclaimer. If the change does not work out, my child will return to the recommended course only through the September drop/add period.</label></div>
+ <div class="g2"><div class="sig"><label class="lbl" for="w-stu">Student signature</label><input id="w-stu" class="inp" data-in="w.stu" value="${esc(w.stu)}" placeholder="Student types full name"><div class="sig-prev" id="sigpv-stu" aria-hidden="true">${esc(w.stu)}</div><div class="sig-date">Date: ${today()}</div></div>${sigBox('wv','Parent signature')}</div>
+ <p class="err" id="werr"></p></div>
+ <div class="mdl-f"><button class="btn gh" data-a="mclose">Cancel</button><button class="btn" data-a="wsubmit">Submit waiver</button></div></div></div>`}
+function reqModal(){const q=S.ui.rqm;const s=SID[q.sid];const toC=q.i===-1;const who=toC?ADM[s.couns].n:tname(s.cls[q.i].t);
+ return `<div class="ovl" data-a="mbg"><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="rqt" style="max-width:560px"><div class="mdl-h"><h2 id="rqt">Request a change</h2><button data-a="mclose" aria-label="Close">×</button></div><div class="mdl-b"><p style="margin:0">To <b>${esc(who)}</b> about <b>${toC?'your electives':esc(s.cls[q.i].sj)+' recommendation'}</b>. If the change is made, your parent will be asked to approve again.</p><div><label class="lbl" for="rq-m">What would you like to change, and why?</label><textarea id="rq-m" class="inp" rows="4"></textarea></div><p class="err" id="rqerr"></p></div><div class="mdl-f"><button class="btn gh" data-a="mclose">Cancel</button><button class="btn" data-a="rqsend">Send request</button></div></div></div>`}
+function renderModal(){const m=$('#modal');if(!S.ui.modal){m.hidden=true;m.innerHTML='';return}m.innerHTML=S.ui.modal==='wv'?waiverModal():reqModal();m.hidden=false;initPads()}
+
+/* ---------- teacher ---------- */
+function teacherClasses(tid){const by={};STU.forEach(s=>s.cls.forEach((c,i)=>{if(c.t===tid&&c.nx){const k=ck(c);(by[k]=by[k]||{k,n:c.n,l:c.l,g:s.grade,list:[]}).list.push({s,i})}}));return Object.values(by).sort((a,b)=>a.g-b.g||a.n.localeCompare(b.n)||LV[a.l]-LV[b.l])}
+function mapCell(s,subs){return `<div class="map">${subs.map(k=>{const m=s.map[k];return `<span>${k==='Language Usage'?'Lang.':k} <b>${m.w}</b> ${pctB(m.p)} <span class="mut">${m.w-m.f>=0?'+':''}${m.w-m.f}</span></span>`}).join('')}</div>`}
+function teacherPage(tid){const t=TEA[tid],tab=S.ui.ttab||'classes';const cls=teacherClasses(tid);
+ const ereqs=t.a?Object.entries(S.er).filter(([k])=>CAT[k.split('|')[1]].sj===t.a):[];const eds=S.rq.filter(r=>r.to==='t:'+tid);
+ const nOpen=ereqs.filter(([,v])=>v.st==='pending').length+eds.filter(r=>r.st==='open').length;
+ let body='';
+ if(tab==='classes'){const cur=cls.find(c=>c.k===S.ui.cls)||cls[0];
+  body=`<div class="pills">${cls.map(c=>`<button class="pill${c===cur?' on':''}" data-a="cls" data-v="${esc(c.k)}"><b>${esc(c.n)} ${c.l?c.l:''}</b><span class="mut">${c.list.length} student${c.list.length>1?'s':''} · ${S.sub[c.k]?'✓ Submitted':'Not submitted'}</span></button>`).join('')}</div>${cur?roster(tid,cur):'<p>No classes.</p>'}`}
+ else body=teacherReqs(tid,t,ereqs,eds);
+ return `<div class="sec-h" style="margin:0"><div><h1>${esc(t.n)}</h1><p class="mut" style="margin:4px 0 0">${esc(t.d)} · You see only students in your own sections.</p></div></div>
+ <div class="tabs" role="tablist"><button class="${tab==='classes'?'on':''}" data-a="tab" data-k="ttab" data-v="classes">My classes</button><button class="${tab==='req'?'on':''}" data-a="tab" data-k="ttab" data-v="req">Requests${nOpen?` (${nOpen})`:''}</button></div>${body}`}
+function roster(tid,c){const g=c.g+1,us=g===9,subs=TEA[tid].m,sort=S.ui.sort||'name';
+ let list=[...c.list];if(sort==='map')list.sort((a,b)=>a.s.map[subs[0]].p-b.s.map[subs[0]].p);else list.sort((a,b)=>a.s.last.localeCompare(b.s.last));
+ const rows=list.map(({s,i})=>{const k=s.id+'|'+i,r=getRec(s,i),d=defRec(s,i),chg=r.c!==d.c||r.l!==d.l,open=S.ui.open===k,lock=!!S.ap[s.id];
+  const main=`<tr class="${chg?'chg':''}"><td data-l="Student"><span class="who-cell">${av(s)}<span><b>${esc(s.name)}</b><br><span class="sm mut num">${esc(s.num)}</span></span></span></td><td data-l="This year">${lvB(c.l)||'<span class="mut">—</span>'}</td><td data-l="MAP (winter)">${mapCell(s,subs)}</td><td data-l="Recommendation"><b>${esc(CAT[r.c].n)}</b> ${lvB(r.l)} ${us?numB(r.c,r.l):''}<div style="margin-top:4px">${chg?'<span class="chip wn">Changed</span>':'<span class="chip mu">Default</span>'}${lock?' <span class="chip sl">Family approved</span>':''}</div></td><td data-l="Notes" class="note">${r.pub?'<span class="chip ok">Family note</span> ':''}${r.int?'<span class="chip sl">Internal</span>':''}</td><td data-l="">${open?'':`<button class="btn s gh" data-a="ropen" data-k="${k}">${chg||r.pub||r.int?'Edit':'Change'}</button>`}</td></tr>`;
+  if(!open)return main;
+  const dd=S.ui.d,dchg=dd.c!==d.c||dd.l!==d.l,opts=Object.values(CAT).filter(x=>x.g===String(g)&&x.sj===s.cls[i].sj);
+  return main+`<tr class="ed"><td colspan="6" class="full"><div style="display:grid;gap:12px">
+  <div class="mapgrid">${Object.entries(s.map).map(([n,m])=>`<div><span class="mut sm">${n}</span><br><b class="num">${m.f} → ${m.w}</b> ${pctB(m.p)}<br><span class="sm mut">Fall → winter RIT, percentile</span></div>`).join('')}</div>
+  <div class="g2"><div><label class="lbl" for="d-c">Course for next year</label><select id="d-c" class="inp" data-c="dc">${opts.map(o=>`<option value="${o.id}"${o.id===dd.c?' selected':''}>${esc(o.n)}</option>`).join('')}</select></div><div><label class="lbl" for="d-l">Level</label><select id="d-l" class="inp" data-c="dl">${Object.keys(CAT[dd.c].lv).sort((a,b)=>LV[a]-LV[b]).map(l=>`<option value="${l}"${l===dd.l?' selected':''}>${l} · ${LVN[l]}${us&&num(dd.c,l)?' · '+num(dd.c,l):''}</option>`).join('')}</select></div></div>
+  ${dchg?`<label class="chk" style="background:var(--wnb);padding:10px 12px;border-radius:8px"><input type="checkbox" id="d-comm"${dd.comm?' checked':''}> <span><b>I have communicated this recommendation to the student and family.</b> Required when you change the default.</span></label>`:'<p class="sm mut" style="margin:0">Default: same level as this class. Change the course or level above if this student needs something different.</p>'}
+  <div class="g2"><div><label class="lbl" for="d-pub">Note for student and family</label><textarea id="d-pub" class="inp">${esc(dd.pub)}</textarea></div><div><label class="lbl" for="d-int">Internal note (staff only)</label><textarea id="d-int" class="inp">${esc(dd.int)}</textarea></div></div>
+  ${lock?'<p class="sm" style="margin:0"><span class="chip sl">Family approved</span> If you change the course or level, the family will be alerted and asked to approve again.</p>':''}
+  <p class="err" id="derr" style="margin:0"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-a="rsave" data-k="${k}">Save</button><button class="btn s gh" data-a="rcancel">Cancel</button>${dchg?'<button class="link" data-a="rdef">Reset to default</button>':''}</div></div></td></tr>`}).join('');
+ const sub=S.sub[c.k];
+ return `<div class="card"><div class="sec-h"><div><h2>${esc(c.n)} ${lvB(c.l)}</h2><p class="sm mut" style="margin:4px 0 0">${c.list.length} student${c.list.length>1?'s':''} · recommending for rising ${g}th grade. Each student starts at the same level as this class, so change only those who need something different.</p></div>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="sm mut">Sort</span><div class="seg"><button class="${sort==='name'?'on':''}" data-a="sort" data-v="name">Name</button><button class="${sort==='map'?'on':''}" data-a="sort" data-v="map">MAP ${subs[0]==='Language Usage'?'Lang.':subs[0]}</button></div>${sub?`<span class="chip ok">✓ Submitted ${esc(sub)}</span>`:`<button class="btn" data-a="csub" data-v="${esc(c.k)}">Submit recommendations</button>`}</div></div>
+ <div class="scroll"><table class="tbl stack"><thead><tr><th>Student</th><th>This year</th><th>MAP winter RIT · %ile · growth</th><th>Recommendation</th><th>Notes</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+ <p class="sm mut" style="margin-bottom:0">MAP Growth scores are sample data. ${sub?'Changes after submitting appear to families right away.':'Families see recommendations after you submit.'}</p></div>`}
+function teacherReqs(tid,t,ereqs,eds){
+ const er=ereqs.sort((a,b)=>(a[1].st==='pending'?0:1)-(b[1].st==='pending'?0:1)).map(([k,v])=>{const [sid,c]=k.split('|');const s=SID[sid];const id=k.replace('|','_');return `<tr><td data-l="Student"><span class="who-cell">${av(s)}<span><b>${esc(s.name)}</b><br><span class="sm mut">Rising ${s.grade+1}th</span></span></span></td><td data-l="Requested">${esc(CAT[c].n)} ${s.grade===8?numB(c,lows(c)):''}</td><td data-l="Sent">${esc(v.at)}</td><td data-l="Status">${v.st==='pending'?'<span class="chip wn">Pending</span>':v.st==='approved'?'<span class="chip ok">Approved</span>':'<span class="chip no">Declined</span>'}${v.note?`<div class="sm mut">${esc(v.note)}</div>`:''}</td><td data-l="" class="full">${v.st==='pending'?`<div style="display:grid;gap:6px;min-width:200px"><input class="inp" id="en-${id}" placeholder="Optional note to student"><div style="display:flex;gap:6px"><button class="btn s" data-a="eok" data-k="${esc(k)}">Approve</button><button class="btn s gh" data-a="eno" data-k="${esc(k)}">Decline</button></div></div>`:''}</td></tr>`}).join('');
+ const ed=eds.map(r=>{const s=SID[r.sid];return `<tr><td data-l="Student"><span class="who-cell">${av(s)}<span><b>${esc(s.name)}</b><br><span class="sm mut">${esc(s.cls[r.i].n)}</span></span></span></td><td data-l="Message" class="note" style="color:var(--ink)">${esc(r.m)}</td><td data-l="Sent">${esc(r.at)}</td><td data-l="" class="full">${r.st==='open'?`<div style="display:grid;gap:6px;min-width:200px"><button class="btn s" data-a="goedit" data-v="${r.id}">Make the change</button><input class="inp" id="rp-${r.id}" placeholder="Reply if declining"><button class="btn s gh" data-a="rqno" data-v="${r.id}">Decline</button></div>`:`<span class="chip ${r.st==='done'?'ok':'no'}">${r.st==='done'?'Changed':'Declined'}</span>${r.reply?`<div class="sm mut">${esc(r.reply)}</div>`:''}`}</td></tr>`}).join('');
+ return `<section><h2 style="margin-bottom:8px">Change requests from students</h2><p class="sm mut">For plans a parent has already approved. Making a change asks the family to approve again.</p>${ed?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Student</th><th>Message</th><th>Sent</th><th></th></tr></thead><tbody>${ed}</tbody></table></div>`:'<p class="mut">No requests.</p>'}</section>
+ ${t.a?`<section class="sec"><h2 style="margin-bottom:8px">Elective requests: ${esc(t.a)}</h2><p class="sm mut">Every student in either grade who chose a ${esc(t.a.toLowerCase())} course that needs your approval.</p>${er?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Student</th><th>Requested</th><th>Sent</th><th>Status</th><th></th></tr></thead><tbody>${er}</tbody></table></div>`:'<p class="mut">No requests.</p>'}</section>`:''}`}
+
+/* ---------- admin ---------- */
+function adminPage(aid){const a=ADM[aid],tab=S.ui.atab||'status';const gf=S.ui.gf??(a.g?String(a.g):'all');
+ const list=STU.filter(s=>gf==='all'||String(s.grade)===gf).sort((x,y)=>x.grade-y.grade||x.last.localeCompare(y.last));
+ const wvs=list.filter(s=>S.wv[s.id]);const pend=wvs.filter(s=>S.wv[s.id].st==='pending').length;
+ const crq=S.rq.filter(r=>r.i===-1&&(a.g?r.to==='c:'+aid:true));const crqO=crq.filter(r=>r.st==='open').length;
+ let body='';
+ if(tab==='status'){let rd=0,rt=0;list.forEach(s=>{const[d,t]=recsDone(s);rd+=d;rt+=t});const eo=list.filter(s=>elInfo(s).done).length,ao=list.filter(s=>S.ap[s.id]?.st==='approved').length,ar=list.filter(s=>S.ap[s.id]?.st==='reapprove').length;
+  const waiting={};list.forEach(s=>s.cls.forEach(c=>{if(c.nx&&!S.sub[ck(c)]){const k=ck(c);(waiting[k]=waiting[k]||{t:c.t,n:c.n,l:c.l,c:0}).c++}}));const wl=Object.values(waiting);
+  const tile=(lab,big,of,sub)=>`<div class="tile"><span class="sm mut" style="font-weight:600">${lab}</span><div class="big">${big}<span class="mut" style="font-size:18px"> / ${of}</span></div><div class="bar"><i style="width:${of?Math.round(big/of*100):0}%"></i></div>${sub?`<div class="sm mut" style="margin-top:6px">${sub}</div>`:''}</div>`;
+  body=`<div class="tiles">${tile('Teacher recommendations in',rd,rt)}${tile('Electives complete',eo,list.length)}${tile('Families approved',ao,list.length,ar?ar+' need to approve again':'')}<div class="tile"><span class="sm mut" style="font-weight:600">Waivers awaiting review</span><div class="big">${pend}</div><div class="sm mut" style="margin-top:10px">${wvs.length} submitted in total</div></div></div>
+  ${wl.length?`<div class="card sec"><h3>Still waiting on teachers</h3><div class="plist">${wl.map(w=>`<div class="prow"><span><b>${esc(tname(w.t))}</b> · ${esc(w.n)} ${lvB(w.l)}</span><span class="sm mut">${w.c} student${w.c>1?'s':''}</span></div>`).join('')}</div></div>`:''}
+  <section class="sec"><div class="scroll"><table class="tbl stack"><thead><tr><th>Student</th><th>Rising</th><th>Recommendations</th><th>Electives</th><th>Parent approval</th><th>Waiver</th><th>Open requests</th></tr></thead><tbody>${list.map(s=>{const[d,t]=recsDone(s),ei=elInfo(s),ap=S.ap[s.id],w=S.wv[s.id],oq=S.rq.filter(r=>r.sid===s.id&&r.st==='open').length+Object.entries(S.er).filter(([k,v])=>k.startsWith(s.id+'|')&&v.st==='pending').length;
+   return `<tr><td data-l="Student"><button class="link who-cell" style="text-decoration:none;color:inherit" data-a="view" data-v="${s.id}">${av(s)}<span style="text-align:left"><b style="color:var(--acc);text-decoration:underline;text-underline-offset:3px">${esc(s.name)}</b><br><span class="sm mut num">${esc(s.num)}</span></span></button></td><td data-l="Rising">${s.grade+1}th</td><td data-l="Recommendations"><span class="chip ${d===t?'ok':'mu'}">${d} of ${t}</span></td><td data-l="Electives"><span class="chip ${ei.k}">${ei.t}</span></td><td data-l="Parent approval">${ap?.st==='approved'?`<span class="chip ok">Approved ${esc(ap.at.replace(', 2026',''))}</span>`:ap?'<span class="chip wn">Approve again</span>':'<span class="chip mu">Not yet</span>'}</td><td data-l="Waiver">${w?`<span class="chip ${w.st==='approved'?'ok':w.st==='denied'?'no':'wn'}">${w.st==='pending'?'Pending review':w.st==='approved'?'Approved':'Denied'}</span>`:'<span class="mut">—</span>'}</td><td data-l="Open requests">${oq||'<span class="mut">—</span>'}</td></tr>`}).join('')}</tbody></table></div></section>`}
+ else if(tab==='wv'){body=wvs.length?wvs.sort((x,y)=>(S.wv[x.id].st==='pending'?0:1)-(S.wv[y.id].st==='pending'?0:1)).map(s=>wvReview(s,a)).join(''):'<p class="mut">No waivers submitted.</p>'}
+ else{body=`<p class="sm mut">Students ask their counselor to change electives after a parent has approved. Unlocking lets the student edit electives, and the parent will need to approve again.</p>${crq.length?`<div class="scroll"><table class="tbl stack"><thead><tr><th>Student</th><th>Message</th><th>Sent</th><th></th></tr></thead><tbody>${crq.map(r=>{const s=SID[r.sid];return `<tr><td data-l="Student"><span class="who-cell">${av(s)}<b>${esc(s.name)}</b></span></td><td data-l="Message" class="note" style="color:var(--ink)">${esc(r.m)}</td><td data-l="Sent">${esc(r.at)}</td><td data-l="" class="full">${r.st==='open'?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" data-a="unlock" data-v="${r.id}">Unlock electives</button><button class="btn s gh" data-a="rqno" data-v="${r.id}">Decline</button></div>`:`<span class="chip ${r.st==='done'?'ok':'no'}">${r.st==='done'?'Unlocked':'Declined'}</span>`}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No requests.</p>'}`}
+ return `<div class="sec-h" style="margin:0"><div><h1>${esc(a.n)}</h1><p class="mut" style="margin:4px 0 0">${esc(a.r)} · registration status for ${gf==='all'?'both grades':'rising '+(+gf+1)+'th grade'}</p></div><div><label class="lbl" for="gf">Show</label><select id="gf" class="inp" style="width:auto" data-c="gf"><option value="all"${gf==='all'?' selected':''}>Both grades</option><option value="7"${gf==='7'?' selected':''}>Rising 8th</option><option value="8"${gf==='8'?' selected':''}>Rising 9th</option></select></div></div>
+ <div class="tabs" role="tablist"><button class="${tab==='status'?'on':''}" data-a="tab" data-k="atab" data-v="status">Completion</button><button class="${tab==='wv'?'on':''}" data-a="tab" data-k="atab" data-v="wv">Waivers${pend?` (${pend})`:''}</button><button class="${tab==='rq'?'on':''}" data-a="tab" data-k="atab" data-v="rq">Elective change requests${crqO?` (${crqO})`:''}</button></div>${body}`}
+function wvReview(s,a){const w=S.wv[s.id],c=s.cls[w.i],r=getRec(s,w.i),open=S.ui.wopen===s.id;
+ return `<div class="wcard"><div class="wcard-h"><span class="who-cell">${av(s)}<span><b>${esc(s.name)}</b> <span class="sm mut">· rising ${s.grade+1}th · ${esc(c.sj)}</span><br><span class="sm">${esc(CAT[w.from.c].n)} ${lvB(w.from.l)} → ${esc(CAT[w.to.c].n)} ${lvB(w.to.l)} ${numB(w.to.c,w.to.l)}</span></span></span><span style="display:flex;gap:10px;align-items:center"><span class="chip ${w.st==='approved'?'ok':w.st==='denied'?'no':'wn'}">${w.st==='pending'?'Pending review':w.st==='approved'?'Approved':'Denied'}</span><button class="btn s gh" data-a="wrev" data-v="${s.id}">${open?'Close':w.st==='pending'&&a.dec?'Review':'View'}</button></span></div>
+ ${open?`<div class="wcard-b"><div class="kv"><div><span>Student</span>${esc(s.name)} · <span class="num">${esc(s.num)}</span></div><div><span>Submitted</span>${esc(w.at)}</div><div><span>Current class</span>${esc(c.n)} ${lvB(c.l)} · ${esc(tname(c.t))}</div><div><span>MAP winter (sample)</span>${Object.entries(s.map).filter(([k])=>TEA[c.t].m.includes(k)).map(([k,m])=>`${k} ${m.w} ${pctB(m.p)}`).join(' · ')}</div></div>
+ <div class="kv"><div><span>Teacher note to family</span>${esc(r.pub)||'<span class="mut">None</span>'}</div><div><span>Internal teacher note</span>${esc(r.int)||'<span class="mut">None</span>'}</div></div>
+ <div><span class="lbl">Disclaimer acknowledged by family</span><ul style="margin:4px 0;padding-left:20px" class="sm">${DISC.map(d=>`<li>✓ ${d}</li>`).join('')}<li>✓ Read and understood the waiver disclaimer.</li></ul></div>
+ <div class="kv"><div><span>Student signature</span><span class="sigtxt">${esc(w.stu)}</span></div><div><span>Parent signature · ${esc(w.at)}</span>${sigShow(w.par)}</div></div>
+ ${w.st!=='pending'?`<div class="card"><b>${w.st==='approved'?'Approved':'Denied'}</b> by ${esc(w.dec.by)} · ${esc(w.dec.at)}<p style="margin-bottom:0">${esc(w.dec.cm||'No comments.')}</p><p style="margin:6px 0 0"><span class="sigtxt">${esc(w.dec.sig)}</span></p></div>`:a.dec?`<div class="card" style="display:grid;gap:12px"><h3>Decision</h3><div class="radio" style="margin:0"><label><input type="radio" name="dec" value="approved" data-c="dec"${S.ui.dec==='approved'?' checked':''}> Approved</label><label><input type="radio" name="dec" value="denied" data-c="dec"${S.ui.dec==='denied'?' checked':''}> Denied</label></div><div><label class="lbl" for="wd-cm">Comments to the family</label><textarea id="wd-cm" class="inp"></textarea></div><div style="max-width:420px"><label class="lbl" for="wd-sig">${esc(a.r)} signature (type full name)</label><input id="wd-sig" class="inp" placeholder="Full name"></div><p class="err" id="wderr" style="margin:0"></p><div><button class="btn" data-a="decide" data-v="${s.id}">Submit decision</button></div></div>`:'<p class="mut" style="margin:0">Waiting for Ms. Parsons or Mrs. Jackson to review.</p>'}</div>`:''}</div>`}
+
+/* ---------- render ---------- */
+function render(){let b;const p=S.p;
+ if(!p)b=landing();else{const[k,id]=p.split(':');b=k==='stu'?studentPage(SID[id],'student'):k==='par'?studentPage(SID[id],'parent'):k==='tea'?teacherPage(id):S.ui.view?studentPage(SID[S.ui.view],'admin'):adminPage(id)}
+ $('#app').innerHTML=header()+`<main class="wrap">${b}</main><footer class="ftr"><p>Prototype with sample students, families, teachers and MAP scores; counselor and administrator names are real. Course names, levels and Upper School course numbers come from the 2026-2027 Middle School and Upper School Scheduling and Curriculum Guides. Changes are saved in this browser only.</p></footer>`;
+ renderModal();initPads()}
+const go=()=>{save();render()};
+
+/* ---------- actions ---------- */
+const capD=()=>{const d=S.ui.d;if(!d)return;const q=id=>document.getElementById(id);if(q('d-comm'))d.comm=q('d-comm').checked;if(q('d-pub'))d.pub=q('d-pub').value;if(q('d-int'))d.int=q('d-int').value};
+const stuOf=k=>{const[sid,i]=k.split('|');return[SID[sid],+i]};
+function setRec(s,i,d,tid){const prev=getRec(s,i),def=defRec(s,i),chg=d.c!==def.c||d.l!==def.l;
+ S.recs[s.id+'|'+i]={c:d.c,l:d.l,comm:chg&&d.comm,pub:d.pub.trim(),int:d.int.trim(),at:today()};
+ const moved=prev.c!==d.c||prev.l!==d.l;
+ if(moved&&isSub(s,i)&&S.ap[s.id]){S.ap[s.id].st='reapprove';addAlert(s.id,`${tname(tid)} changed the ${s.cls[i].sj} recommendation to ${CAT[d.c].n} ${d.l}${num(d.c,d.l)?' ('+num(d.c,d.l)+')':''} after you approved. Please review and approve again.`)}
+ if(moved)S.rq.filter(r=>r.sid===s.id&&r.i===i&&r.st==='open').forEach(r=>{r.st='done';r.reply='Recommendation updated '+today()})}
+const cleanReq=s=>{const el=getEl(s);const keep=el.p.filter(Boolean).map(x=>x.c).concat(el.alt?[el.alt.c]:[]);Object.keys(S.er).forEach(k=>{const[sid,c]=k.split('|');if(sid===s.id&&S.er[k].st==='pending'&&!keep.includes(c))delete S.er[k]});keep.forEach(c=>{if(CAT[c].ap&&!artsRec(s).includes(c)&&!S.er[s.id+'|'+c])S.er[s.id+'|'+c]={st:'pending',at:today()}})};
+const curStu=()=>SID[S.p.split(':')[1]];
+const A={
+ as:b=>{S.p=b.dataset.v;S.ui={};go();scrollTo(0,0)},
+ reset:()=>{try{localStorage.removeItem(KEY)}catch(e){}const p=S.p;S=seedState();S.p=p;go();toast('Demo data reset')},
+ tab:b=>{S.ui[b.dataset.k]=b.dataset.v;S.ui.open=null;go()},
+ cls:b=>{S.ui.cls=b.dataset.v;S.ui.open=null;go()},
+ sort:b=>{S.ui.sort=b.dataset.v;go()},
+ ropen:b=>{const[s,i]=stuOf(b.dataset.k);S.ui.open=b.dataset.k;S.ui.d={...getRec(s,i)};go()},
+ rcancel:()=>{S.ui.open=null;go()},
+ rdef:()=>{capD();const[s,i]=stuOf(S.ui.open);Object.assign(S.ui.d,defRec(s,i),{comm:false});go()},
+ rsave:b=>{capD();const[s,i]=stuOf(b.dataset.k);const d=S.ui.d,def=defRec(s,i);if((d.c!==def.c||d.l!==def.l)&&!d.comm){$('#derr').textContent='Check the box to confirm you have communicated this change to the student and family.';return}const tid=S.p.split(':')[1];const wasLock=S.ap[s.id]?.st==='approved';const prev=getRec(s,i);setRec(s,i,d,tid);S.ui.open=null;go();toast(wasLock&&(prev.c!==d.c||prev.l!==d.l)&&isSub(s,i)?`Saved. ${s.first}'s family will be asked to approve again.`:'Recommendation saved')},
+ csub:b=>{const tid=S.p.split(':')[1];const c=teacherClasses(tid).find(x=>x.k===b.dataset.v);const bad=c.list.filter(({s,i})=>{const r=getRec(s,i),d=defRec(s,i);return(r.c!==d.c||r.l!==d.l)&&!r.comm});if(bad.length){toast('Confirm communication for '+bad.map(x=>x.s.first).join(', ')+' first');return}S.sub[c.k]=today();go();toast(`Submitted ${c.n} ${c.l}. Families can see these now.`)},
+ eok:b=>{const k=b.dataset.k;const n=($('#en-'+k.replace('|','_'))||{}).value||'';const tid=S.p.split(':')[1];S.er[k]={...S.er[k],st:'approved',note:n.trim(),by:tid};const[sid,c]=k.split('|');addAlert(sid,`${tname(tid)} approved your request for ${CAT[c].n}.${n.trim()?' Note: '+n.trim():''}`);go();toast('Request approved')},
+ eno:b=>{const k=b.dataset.k;const n=($('#en-'+k.replace('|','_'))||{}).value||'';const tid=S.p.split(':')[1];S.er[k]={...S.er[k],st:'declined',note:n.trim(),by:tid};const[sid,c]=k.split('|');addAlert(sid,`${tname(tid)} did not approve ${CAT[c].n}.${n.trim()?' Note: '+n.trim():''} Please choose another elective.`);if(S.ap[sid]){S.un[sid]=1;S.ap[sid].st='reapprove'}go();toast('Request declined')},
+ goedit:b=>{const r=S.rq.find(x=>x.id===b.dataset.v);const s=SID[r.sid];S.ui.ttab='classes';S.ui.cls=ck(s.cls[r.i]);S.ui.open=s.id+'|'+r.i;S.ui.d={...getRec(s,r.i)};go()},
+ rqno:b=>{const r=S.rq.find(x=>x.id===b.dataset.v);const rp=(($('#rp-'+r.id)||{}).value||'').trim();r.st='declined';r.reply=rp;const by=S.p.startsWith('tea')?tname(S.p.split(':')[1]):ADM[S.p.split(':')[1]].n;addAlert(r.sid,`${by} declined your change request.${rp?' Reply: '+rp:''}`);go();toast('Request declined')},
+ unlock:b=>{const r=S.rq.find(x=>x.id===b.dataset.v);r.st='done';S.un[r.sid]=1;if(S.ap[r.sid])S.ap[r.sid].st='reapprove';addAlert(r.sid,'Your counselor unlocked electives for changes. A parent will need to approve the plan again.');go();toast('Electives unlocked')},
+ view:b=>{S.ui.view=b.dataset.v;go();scrollTo(0,0)},
+ back:()=>{S.ui.view=null;go()},
+ wrev:b=>{S.ui.wopen=S.ui.wopen===b.dataset.v?null:b.dataset.v;S.ui.dec=null;go()},
+ decide:b=>{const s=SID[b.dataset.v],a=ADM[S.p.split(':')[1]],w=S.wv[s.id];const cm=$('#wd-cm').value.trim(),sg=$('#wd-sig').value.trim();if(!S.ui.dec||!sg){$('#wderr').textContent='Choose Approved or Denied and type your name to sign.';return}w.st=S.ui.dec;w.dec={by:a.n,cm,sig:sg,at:today()};addAlert(s.id,`Your waiver request for ${CAT[w.to.c].n} ${w.to.l} was ${w.st} by the ${a.r}.${cm?' Comments: '+cm:''}`);S.ui.wopen=null;go();toast('Decision saved and family notified')},
+ dis:b=>{(S.al[b.dataset.s]||[]).splice(+b.dataset.k,1);go()},
+ approve:b=>{const s=SID[b.dataset.s];const sg=getSig('ap');if(!S.ui.apok||!sg){$('#aperr').textContent='Check the box and sign to approve.';return}S.ap[s.id]={st:'approved',by:s.par,sig:sg,at:today()};delete S.un[s.id];S.al[s.id]=[];S.ui.apok=false;go();toast('Plan approved. Thank you.')},
+ wopen:b=>{S.ui.modal='wv';S.ui.ws=b.dataset.s;S.ui.w={i:'',to:'',acks:[0,0,0,0],stu:''};renderModal()},
+ wdraw:b=>{delete S.wv[b.dataset.s];go();toast('Waiver withdrawn')},
+ wsubmit:()=>{const s=SID[S.ui.ws],w=S.ui.w;const sg=getSig('wv');const e=[];if(w.i===''||!w.to)e.push('choose the class and requested level');if(w.acks.some(x=>!x))e.push('check every disclaimer box');if(!w.stu.trim())e.push('add the student signature');if(!sg)e.push('add the parent signature');if(e.length){$('#werr').textContent='Please '+e.join(', ')+'.';return}const r=getRec(s,+w.i);const[c,l]=w.to.split('|');S.wv[s.id]={i:+w.i,from:{c:r.c,l:r.l},to:{c,l},acks:[1,1,1,1],stu:w.stu.trim(),par:sg,at:today(),st:'pending'};addAlert(s.id,`Waiver submitted for ${CAT[c].n} ${l}. The Principal and Assistant Principal will review it.`);S.ui.modal=null;go();toast('Waiver submitted')},
+ rqopen:b=>{S.ui.modal='rq';S.ui.rqm={sid:b.dataset.s,i:+b.dataset.i};renderModal()},
+ rqsend:()=>{const q=S.ui.rqm,s=SID[q.sid];const m=$('#rq-m').value.trim();if(!m){$('#rqerr').textContent='Add a short message.';return}S.rq.push({id:'r'+Date.now(),sid:s.id,to:q.i===-1?'c:'+s.couns:'t:'+s.cls[q.i].t,i:q.i,m,at:today(),st:'open'});S.ui.modal=null;go();toast('Request sent')},
+ mclose:()=>{S.ui.modal=null;save();renderModal()},
+ mbg:(b,e)=>{if(e.target===b)A.mclose()},
+ sigm:b=>{(S.ui.sm=S.ui.sm||{})[b.dataset.p]=b.dataset.m;S.ui.modal?renderModal():go()},
+ sigclr:b=>{const p=b.dataset.p;if(S.ui.ink)delete S.ui.ink[p];const cv=$('#pad-'+p);if(cv)cv.getContext('2d').clearRect(0,0,cv.width,cv.height);save()}
+};
+const CH={
+ persona:el=>{S.p=el.value||null;S.ui={};go();scrollTo(0,0)},
+ gf:el=>{S.ui.gf=el.value;go()},
+ dc:el=>{capD();S.ui.d.c=el.value;S.ui.d.l=fitLevel(el.value,S.ui.d.l);go()},
+ dl:el=>{capD();S.ui.d.l=el.value;go()},
+ apok:el=>{S.ui.apok=el.checked;save()},
+ dec:el=>{S.ui.dec=el.value},
+ plan:el=>{const s=curStu(),el2=getEl(s);const old=el2.p.filter(Boolean);const sl=slotDefs(el.value);const np=[];sl.forEach(([t],k)=>{const f=old.findIndex(x=>CAT[x.c].t===t);if(f>-1)np[k]=old.splice(f,1)[0]});S.el[s.id]={...el2,plan:el.value,p:np};cleanReq(s);go()},
+ pick:el=>{const s=curStu(),e=getEl(s),k=+el.dataset.i;e.p=[...e.p];e.p[k]=el.value?{c:el.value,l:lows(el.value)}:null;S.el[s.id]=e;cleanReq(s);go()},
+ plv:el=>{const s=curStu(),e=getEl(s);e.p[+el.dataset.i].l=el.value;S.el[s.id]=e;go()},
+ alt:el=>{const s=curStu(),e=getEl(s);e.alt=el.value?{c:el.value,l:lows(el.value)}:null;S.el[s.id]=e;cleanReq(s);go()},
+ wi:el=>{S.ui.w.i=el.value;S.ui.w.to='';save();renderModal()},
+ wto:el=>{S.ui.w.to=el.value;save()},
+ wack:el=>{S.ui.w.acks[+el.dataset.k]=el.checked?1:0;save()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b,e)});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(el&&CH[el.dataset.c])CH[el.dataset.c](el)});
+document.addEventListener('input',e=>{const el=e.target;const p=el.dataset.in;if(!p)return;const[a,b]=p.split('.');if(a==='sig'){(S.ui.sig=S.ui.sig||{})[b]=el.value;const pv=$('#sigpv-'+b);if(pv)pv.textContent=el.value}else if(a==='w'){S.ui.w.stu=el.value;const pv=$('#sigpv-stu');if(pv)pv.textContent=el.value}save()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.modal)A.mclose()});
+render();
+}
+</script>
+</body>
+</html>
