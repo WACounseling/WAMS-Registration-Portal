@@ -2,24 +2,32 @@
 
 A clickable prototype of the Woodward Academy Middle School course registration portal. It replaces the paper registration form that students carried to each teacher.
 
-Open `index.html` in a browser. No build step or server is needed. Use the **Viewing as** menu at the top to switch roles.
+Open `index.html` in a browser. No build step or server is needed. Use the **Viewing as** menu at the top to switch roles, **Back to sign-in** to return to the start, and **Reset demo** to restore the sample data.
+
+## Every page
+
+- A **what to do next** banner with one button, tailored to the person.
+- **Key dates** with days left; anything overdue turns red. Dates are set in Settings.
+- A collapsible **How this works** card, **?** help buttons with instructions and who to ask, and tap-to-learn course and level details.
+- Three status colors: green done, slate waiting on someone, gold your turn.
 
 ## Roles
 
-- **Student**: current information, next year's teacher recommendations (read only, with levels and Upper School course numbers), and elective selection (two year-long, or one year-long and two semester, plus an alternate). Students can request a level change from a teacher at any time. After sending it they are prompted to meet the teacher one-on-one during tutorial, with guidelines for preparing (evidence, next-level expectations, goals, a workload plan). Once a parent approves, the plan locks and changes go through a request to the teacher or counselor.
-- **Parent**: everything the student sees, plus plan approval with a typed or drawn signature and date, and an academic waiver for a higher level in one course. The waiver popup carries the full disclaimer, with an acknowledgment for each point.
-- **Teacher**: class-by-class rosters with sample MAP Growth scores. Each student defaults to the same level. Changing a level requires confirming it was communicated to the student and family. Each student has one note for the family and one internal note. A tracker shows how many students are at default, changed and confirmed, pending confirmation, or have an open student request. A Submit class button sits at the top and bottom of each roster and stays disabled until every change is confirmed. Changes after a family approves trigger a re-approval alert. Arts and PE teachers approve elective requests in their area.
-- **Counselor / Principal / Assistant Principal**: completion status for both grades, classes waiting on teachers, elective change requests, and waiver review (Approved / Denied, comments, signature).
-- **Final approval**: after a parent signs, the Principal or Assistant Principal gives final approval, one student at a time or all ready students at once. A registration is ready once the parent has signed, any waiver is decided, and no requests are open. If anything changes afterward, final approval is cleared and the family approves again. Only the Principal and Assistant Principal can decide waivers or give final approval.
+- **Student**: current information, next year's recommendations (read only, with Upper School course numbers), elective selection with eligibility filters and schedule checks, and a **Submit my electives** step that explains what happens next. Students can request a level change; they are then prompted to meet the teacher in tutorial, with preparation guidelines. Students can make changes until a parent signs.
+- **Parent**: everything the student sees, a child switcher for families with more than one student, **Send back** to the student, signature (typed or drawn) with the date, an academic waiver with a full disclaimer and acknowledgments, a printable plan, a **Who to ask** contact list, and an **Español** option for family pages (the Spanish text is a draft and should be reviewed).
+- **Teacher**: a home screen of class cards with progress, class rosters with semester grades and sample MAP Growth scores (Math, Reading, Language Usage), "Possible move up" and "Check placement" hints, bulk level changes, a tracker (default, changed and confirmed, pending confirmation, open requests), and a Submit class button at the top and bottom of each roster. Requests covers student level-change requests and, for arts and PE, elective approvals.
+- **Department head**: all waivers for the department, with the teacher's notes, grade and MAP scores; approve, deny or send to the Principal and Assistant Principal. Course demand for the department.
+- **Counselor / Principal / Assistant Principal**: completion tracking with dated progress, reminders to teachers, students and families, final approval (one at a time or all ready), waivers (the Principal and Assistant Principal can decide any open waiver), elective change requests, course demand, export for scheduling (CSV with course numbers), each student's history, and settings (dates, registration window, section size, course catalog and numbers). Only the Principal and Assistant Principal can give final approval or change settings.
 
 ## Data
 
-- Course names, levels and Upper School course numbers come from the 2026-2027 Middle School and Upper School Scheduling and Curriculum Guides.
-- Students, parents, teachers and MAP scores are sample data. The only real names are the grade-level counselors (Dr. Naima Williams, Mrs. Meredith Draper), Principal Ms. Parsons and Assistant Principal Mrs. Jackson.
-- All changes are saved in the browser's local storage only. **Reset demo** restores the starting data.
+- Course names, levels, descriptions and Upper School course numbers come from the 2026-2027 Middle School and Upper School Scheduling and Curriculum Guides.
+- Students, parents, teachers, department heads, grades and MAP scores are sample data. Real names: counselors Dr. Naima Williams and Mrs. Meredith Draper, Principal Ms. Parsons and Assistant Principal Mrs. Jackson.
+- Changes are saved in the browser's local storage only. Reminders appear as alerts in the portal; nothing is emailed.
 
 ## Moving to production
 
 - **Sign-in**: Woodward single sign-on (Microsoft or Google) with existing two-step verification.
-- **Access**: nightly roster sync from Veracross. Teachers see only students in their own sections, enforced on the server for every request. Parents see only their own children.
+- **Access**: nightly roster sync from Veracross. Teachers see only students in their own sections, enforced on the server for every request. Department heads see only their department's waivers. Parents see only their own children.
+- **Notifications**: reminders and status changes sent by email or Veracross message.
 - **Audit trail**: every recommendation, approval, waiver and decision is logged with who made it and when.
