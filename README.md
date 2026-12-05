@@ -22,7 +22,7 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 ## Data
 
 - Course names, levels, descriptions and Upper School course numbers come from the 2026-2027 Middle School and Upper School Scheduling and Curriculum Guides.
-- Students, parents, teachers, department heads, grades and MAP scores are sample data. Real names: counselors Dr. Naima Williams and Mrs. Meredith Draper, Principal Ms. Parsons and Assistant Principal Mrs. Jackson.
+- Students, parents, teachers, department heads, grades and MAP scores are sample data. Real names: Principal Jessica Parsons, Assistant Principal Shannon Jackson, and counselors Naima Williams (7th grade) and Meredith Draper (8th grade).
 - Last year's waiver outcomes in Reports are sample data.
 - Changes are saved in the browser's local storage only. Reminders appear as alerts in the portal; nothing is emailed.
 
