@@ -68,3 +68,12 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - Settings: import MAP scores and grades from CSV files, with a row-by-row check before anything changes (roster files are checked only).
 - Reports: access log of every view and change to a student record, with search, filter and copy as CSV.
 - Guided tour from the sign-in screen walks through the whole process, role by role.
+
+## Dec 7 (afternoon)
+- Waivers go straight to the Principal and Assistant Principal. Department heads no longer see waivers.
+- Department heads review teacher level changes only: Approve, Deny, or Send to admin. Changes sent to admin appear under Requests › Level changes for the Principal and AP.
+- Every comment box and note is labeled "Student and family can see this" or "Internal · staff only."
+- MAP scores show Math, Reading and Language for every student, one per line.
+- Recommendation consistency report (Reports, and a Consistency tab for each department head).
+- Automatic reminders in Settings: choose days before each due date and who is reminded; the upcoming schedule is listed.
+- Staff-only "Level change and waiver log" on each student record: teacher level changes and department head decisions, student requests and their outcomes, and waiver requests and decisions.
