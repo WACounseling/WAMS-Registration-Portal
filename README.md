@@ -47,3 +47,8 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - Department heads teach too: a My classes tab holds their own roster, and the Department head tab holds Waivers, Level changes and Course demand.
 - Every level change a teacher approves, in any grade, goes to the department head under Level changes, kept separate from waivers.
 - Current class and MAP details are stacked: the course, level and teacher on one line with the grade underneath, and one MAP score per line.
+- Teachers and their classes come from the 2026-27 teaching schedule. Each teacher has sample students, grades and MAP scores. Department heads: Jonathan Lee (English), Bella Gibson (Math), Nikki Moody (Science), Mendy Trotter (Social Studies), George Westlund (Literature), Patricia O'Sullivan (World Language), Eileen McWhorter (PE), Ryan Heming (Art) and Stephen Rotz (Performing Arts).
+- Heads of PE, Art and Performing Arts see elective requests and course demand for their areas. Classes that need no recommendation, such as Strategies and Tools, show as reference rosters.
+- Students are placed into the actual sections (blocks) from the teaching schedule. Academic and art classes hold up to 18 students; performing arts and PE classes hold up to 28.
+- Rising 8th graders can ask a PE teacher to approve Physical Conditioning for Sports. The request appears under the PE teacher's Requests.
+- Jonathan Lee and George Westlund are the sample teachers who are also parents.
