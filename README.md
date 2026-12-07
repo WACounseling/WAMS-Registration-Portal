@@ -52,3 +52,6 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - Students are placed into the actual sections (blocks) from the teaching schedule. Academic and art classes hold up to 18 students; performing arts and PE classes hold up to 28.
 - Rising 8th graders can ask a PE teacher to approve Physical Conditioning for Sports. The request appears under the PE teacher's Requests.
 - Jonathan Lee and George Westlund are the sample teachers who are also parents.
+- One alphabetical teacher list on the sign-in screen and in the Viewing as menu. Department heads appear in it and open their combined view: their classes, department head work and, if they have a child here, the parent view.
+- Admin "Haven't signed in yet" shows three stacked lists: students, families ("Family of ...") and teachers, one per line. The student completion list collapses under its search and filters.
+- Confetti in Woodward colors (no sound) when a student submits electives, a parent signs the plan, or a teacher submits a class. It is skipped for people who turn on reduced motion.
