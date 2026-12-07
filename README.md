@@ -84,3 +84,4 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - Registration sheets also show any summer requirement and the Veracross export date. Batches can be ordered by last name or by homeroom, and can be limited to students with final approval.
 - Cleaner sheet layout: current course, level and S1 grade in separate columns; year-long courses span both semesters; one Alternate column; a Recommendation column that says As recommended, Updated from X *, or Waiver approved; full update details in the log below.
 - Final sheet design: large bold student name, status box, core and electives sections, exceptions-only recommendation column, compact signatures grid, and a key for * and †.
+- Sheet column renamed Level change: 'Teacher rec: up from CP', 'Teacher rec: down from HP' or 'Waiver: up from EP', measured against the default (this year's) level.
