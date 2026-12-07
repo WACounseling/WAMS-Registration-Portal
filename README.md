@@ -55,3 +55,16 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - One alphabetical teacher list on the sign-in screen and in the Viewing as menu. Department heads appear in it and open their combined view: their classes, department head work and, if they have a child here, the parent view.
 - Admin "Haven't signed in yet" shows three stacked lists: students, families ("Family of ...") and teachers, one per line. The student completion list collapses under its search and filters.
 - Confetti in Woodward colors (no sound) when a student submits electives, a parent signs the plan, or a teacher submits a class. It is skipped for people who turn on reduced motion.
+
+## Ease-of-use round (Dec 7)
+- Updates button in the header for students, parents and teachers, with a count of new items, a short history and "Go there" links. One line under the banner shows the newest update instead of stacked notices.
+- When a family must sign again, the signature box shows exactly what changed, who changed it and when.
+- After signing, a signed copy (PDF) is emailed to every parent on file, and the other parent sees it in Updates.
+- Before students submit electives, the portal points out things to double-check (approvals needed, missing or duplicate backup choice, prerequisites, semester timing).
+- Add-to-calendar links for due dates and for the tutorial date in a level-change request.
+- Teachers can save and reuse comments for families.
+- Department heads, the Principal and the Assistant Principal can approve several level changes or waivers at once with one signature.
+- Staff pages list what needs attention first; finished items are collapsed.
+- Settings: import MAP scores and grades from CSV files, with a row-by-row check before anything changes (roster files are checked only).
+- Reports: access log of every view and change to a student record, with search, filter and copy as CSV.
+- Guided tour from the sign-in screen walks through the whole process, role by role.
