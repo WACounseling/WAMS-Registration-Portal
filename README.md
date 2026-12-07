@@ -77,3 +77,6 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - Recommendation consistency report (Reports, and a Consistency tab for each department head).
 - Automatic reminders in Settings: choose days before each due date and who is reminded; the upcoming schedule is listed.
 - Staff-only "Level change and waiver log" on each student record: teacher level changes and department head decisions, student requests and their outcomes, and waiver requests and decisions.
+- Parents can edit a waiver request (it keeps its place in line) or withdraw it with a confirmation, only until the Principal or AP decides and only before the waiver deadline. Edits and withdrawals notify the other parent and the administrators, and earlier versions are kept in the staff log.
+- After a denial, a family may submit one new waiver before the deadline, for a different class only.
+- Counselors and IT see everything the Principal and AP see (Students, Requests, Reports, Settings, Updates, student logs). Only the Principal and AP can decide or approve. IT also has an IT tools tab for view-as.
