@@ -37,3 +37,13 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - **Access**: nightly roster sync from Veracross. Teachers see only students in their own sections, enforced on the server for every request. Department heads see only their department's waivers. Parents see only their own children.
 - **Notifications**: reminders and status changes sent by email or Veracross message.
 - **Audit trail**: every recommendation, approval, waiver and decision is logged with who made it and when.
+
+## Latest changes
+- Family pages have three tabs: the plan, Messages and Help. Current classes and staff history are collapsed until opened.
+- Staff tabs are grouped: Students, Requests, Reports and Settings. The completion list has search, a status filter and sorting.
+- Plainer family wording, such as "backup choice" in place of "alternate". Grades still read "8th → rising 9th".
+- One main button per screen, at the bottom right. Big actions show an Undo button for 10 seconds.
+- Accessibility: skip link, focus kept inside pop-ups, tab roles. An axe-core scan of the main views reports no WCAG A or AA issues.
+- Department heads teach too: a My classes tab holds their own roster, and the Department head tab holds Waivers, Level changes and Course demand.
+- Every level change a teacher approves, in any grade, goes to the department head under Level changes, kept separate from waivers.
+- Current class and MAP details are stacked: the course, level and teacher on one line with the grade underneath, and one MAP score per line.
