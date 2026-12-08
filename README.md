@@ -2,13 +2,12 @@
 
 A clickable prototype of the Woodward Academy Middle School course registration portal. It replaces the paper registration form that students carried to each teacher.
 
-Open `index.html` in a browser. No build step or server is needed. Use the **Viewing as** menu at the top to switch roles, **Back to sign-in** to return to the start, and **Reset demo** to restore the sample data.
+Open `index.html` in a browser. No build step or server is needed. The same page is published as a Claude artifact; `index.html` is that page wrapped in a full HTML document (doctype, viewport and icon) so it also works on its own or on a web server. `favicon.svg` is the tab icon as a separate file, and `docs/` holds the proposal and user guide PDF (written Dec 7, before the Dec 8 changes below). Use the **Viewing as** menu at the top to switch roles, **Back to sign-in** to return to the start, and **Reset demo** to restore the sample data.
 
 ## Every page
 
 - A **Help** button opens a help center with short video placeholders for that role.
 - People with more than one role (for example a teacher who is also a parent, or a teacher who is also a department head) get a role switch in the header.
-
 - A **what to do next** banner with one button, tailored to the person.
 - **Key dates** with days left; anything overdue turns red. Dates are set in Settings.
 - A collapsible **How this works** card, **?** help buttons with instructions and who to ask, and tap-to-learn course and level details.
@@ -19,22 +18,22 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - **Student**: current information, next year's recommendations (read only, with Upper School course numbers), elective selection with eligibility filters and schedule checks, and a **Submit my electives** step that explains what happens next. Students can request a level change; they are then prompted to meet the teacher in tutorial, with preparation guidelines. Students can make changes until a parent signs.
 - **Parent**: everything the student sees, a child switcher for families with more than one student, **Send back** to the student, signature (typed or drawn) with the date and an agreement to sign electronically (date, time and device are recorded), an academic waiver with a full disclaimer and acknowledgments, a printable plan, a **Who to ask** contact list, a **Messages** thread shared with teachers and the counselor, access for both parents in separate households (either can sign, both are notified, history shows who signed), and an **Español** option for family pages (the Spanish text is a draft and should be reviewed).
 - **Teacher**: a home screen of class cards with progress, class rosters with semester grades and sample MAP Growth scores (Math, Reading, Language Usage), "Possible move up" and "Check placement" hints, bulk level changes, a tracker (default, changed and confirmed, pending confirmation, open requests) where each count can be clicked to show only those students, and a Submit class button at the top and bottom of each roster. Requests covers student level-change requests and, for arts and PE, elective approvals. Messages holds a conversation thread for each student.
-- **Department head**: all waivers for the department, with the teacher's notes, grade and MAP scores; approve, deny or send to the Principal and Assistant Principal. Approves or declines rising 9th grade level changes (Upper School policy requires the teacher and the department chair); declining returns the recommendation to the default and notifies the teacher and family. Course demand for the department.
-- **Counselor / Principal / Assistant Principal**: completion tracking with dated progress (click any step to see exactly who is missing it, with a Remind button per person and Remind all), reminders to teachers, students and families, final approval (one at a time or all ready), sending approved plans to Veracross (simulated), automatic reminders before each due date, a staff-only Reports tab (summer tutoring requirements, level-change trends by department and teacher, waiver outcomes), waivers (the Principal and Assistant Principal can decide any open waiver), elective change requests, course demand, export for scheduling (CSV with course numbers), each student's history, a list of students, families and teachers who haven't signed in yet (with an email reminder), a read-only **view as** mode for counselors and IT (logged in the student's history), and settings (dates, registration window, section size, course catalog and numbers). Only the Principal and Assistant Principal can give final approval or change settings.
-
-- **IT support**: find any student, parent or teacher and view the portal exactly as they see it, read only; recent view-as sessions are listed.
+- **Department head**: teaches too, so My classes holds their own rosters. The Department head tab holds Level changes, Consistency and Course demand. Every level change a teacher approves, in any grade, comes to the head with the teacher's notes, grade and MAP scores; the head can Approve, Deny (the recommendation returns to the default and the teacher and family are notified) or Send to admin. Department heads do not review waivers. Heads of PE, Art and Performing Arts also see elective requests for their areas.
+- **Counselor / Principal / Assistant Principal**: completion tracking with dated progress (click any step to see exactly who is missing it, with a Remind button per person and Remind all), reminders to teachers, students and families, final approval (one at a time or all ready), sending approved plans to Veracross (simulated), automatic reminders before each due date, a staff-only Reports tab (summer tutoring requirements, level-change trends by department and teacher, waiver outcomes), waivers (the Principal and Assistant Principal can decide any open waiver), elective change requests, course demand, export for scheduling (CSV with course numbers), each student's history, a list of students, families and teachers who haven't signed in yet (with an email reminder), a read-only **view as** mode for counselors and IT (logged in the student's history), and settings (dates, registration window, section size, course catalog and numbers). Registration sheets (PDF) can be downloaded for one student, ticked students or a whole grade. Counselors see everything the Principal and Assistant Principal see. Only the Principal and Assistant Principal can decide waivers, give final approval or change settings.
+- **IT support**: everything the Principal and Assistant Principal see, read only, plus an IT tools tab to find any student, parent or teacher and view the portal exactly as they see it; recent view-as sessions are listed.
 
 ## Data
 
 - Course names, levels, descriptions and Upper School course numbers come from the 2026-2027 Middle School and Upper School Scheduling and Curriculum Guides.
 - Students, parents, teachers, department heads, grades and MAP scores are sample data. Real names: Principal Jessica Parsons, Assistant Principal Shannon Jackson, and counselors Naima Williams (7th grade) and Meredith Draper (8th grade).
 - Last year's waiver outcomes in Reports are sample data.
-- Changes are saved in the browser's local storage only. Reminders appear in the person's Updates in the portal; nothing is emailed. The live version would send each reminder by email as well.
+- Changes are saved in the browser's local storage only. Nothing is emailed: reminders, signed copies and notices appear in the person's Updates in the portal. The live version would also send them by email.
+- Registration sheet PDFs use jsPDF from cdnjs, so creating them needs an internet connection.
 
 ## Moving to production
 
 - **Sign-in**: Woodward single sign-on (Microsoft or Google) with existing two-step verification.
-- **Access**: nightly roster sync from Veracross. Teachers see only students in their own sections, enforced on the server for every request. Department heads see only their department's waivers. Parents see only their own children.
+- **Access**: nightly roster sync from Veracross. Teachers see only students in their own sections, enforced on the server for every request. Department heads see only their department's level changes. Parents see only their own children.
 - **Notifications**: reminders and status changes sent by email or Veracross message.
 - **Audit trail**: every recommendation, approval, waiver and decision is logged with who made it and when.
 
@@ -59,7 +58,7 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 ## Ease-of-use round (Dec 7)
 - Updates button in the header for students, parents and teachers, with a count of new items, a short history and "Go there" links. One line under the banner shows the newest update instead of stacked notices.
 - When a family must sign again, the signature box shows exactly what changed, who changed it and when.
-- After signing, a signed copy (PDF) is emailed to every parent on file, and the other parent sees it in Updates.
+- After signing, a signed copy (PDF) goes to every parent on file (email in the live version), and the other parent sees it in Updates.
 - Before students submit electives, the portal points out things to double-check (approvals needed, missing or duplicate backup choice, prerequisites, semester timing).
 - Add-to-calendar links for due dates and for the tutorial date in a level-change request.
 - Teachers can save and reuse comments for families.
@@ -85,3 +84,7 @@ Open `index.html` in a browser. No build step or server is needed. Use the **Vie
 - Cleaner sheet layout: current course, level and S1 grade in separate columns; year-long courses span both semesters; one Alternate column; a Recommendation column that says As recommended, Updated from X *, or Waiver approved; full update details in the log below.
 - Final sheet design: large bold student name, status box, core and electives sections, exceptions-only recommendation column, compact signatures grid, and a key for * and †.
 - Sheet column renamed Level change: 'Teacher rec: up from CP', 'Teacher rec: down from HP' or 'Waiver: up from EP', measured against the default (this year's) level.
+
+## Dec 8
+- Completion tab: click any step (Teacher recommendations, Electives submitted, Parents signed, Waivers decided, Final approval) to see exactly who is missing it. Teachers, students and families each have a Remind button, and each list has Remind all. Each list shows the wording of the reminder and when each person was last reminded. Waivers and Final approval lists link to the tab where they are decided.
+- Teacher class tracker: each count (complete at default, changed and confirmed, pending confirmation, open student requests) is a filter that shows only those students. Select all then selects only the students showing. The "still needs your confirmation" warning has a Show it link.
