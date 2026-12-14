@@ -1,0 +1,30 @@
+{
+  "name": "wams-registration-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Woodward Academy Middle School course registration portal (live version)",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test-env": "WAMS_MODE=test node server/index.js",
+    "migrate": "node scripts/migrate.js",
+    "sync": "node scripts/sync-veracross.js",
+    "test": "node --test --test-timeout=300000 test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "nodemailer": "^10.6.7",
+    "openid-client": "^5.7.1",
+    "pg": "^8.13.1"
+  },
+  "optionalDependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

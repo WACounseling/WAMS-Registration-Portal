@@ -1,0 +1,28 @@
+# /etc/systemd/system/wams-portal.service
+[Unit]
+Description=WAMS Course Registration Portal
+After=network-online.target cloud-sql-proxy.service
+Wants=network-online.target cloud-sql-proxy.service
+
+[Service]
+Type=simple
+User=wams
+Group=wams
+WorkingDirectory=/opt/wams-portal
+EnvironmentFile=/etc/wams-portal/portal.env
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/wams-portal
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

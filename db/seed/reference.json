@@ -1,0 +1,3444 @@
+{
+ "school_year": "2026-2027",
+ "note": "Teacher and administrator names and roles from the 2026-27 teaching schedule. Student and parent data come from Veracross.",
+ "departments": [
+  {
+   "dept_key": "eng",
+   "name": "English",
+   "subjects": [
+    "English"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": false,
+   "head_staff_key": "lee"
+  },
+  {
+   "dept_key": "math",
+   "name": "Math",
+   "subjects": [
+    "Math"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": false,
+   "head_staff_key": "gibson"
+  },
+  {
+   "dept_key": "sci",
+   "name": "Science",
+   "subjects": [
+    "Science"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": false,
+   "head_staff_key": "moody"
+  },
+  {
+   "dept_key": "ss",
+   "name": "Social Studies",
+   "subjects": [
+    "Social Studies"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": false,
+   "head_staff_key": "trotter"
+  },
+  {
+   "dept_key": "lit",
+   "name": "Literature",
+   "subjects": [
+    "Literature / Language"
+   ],
+   "name_include": null,
+   "name_exclude": "Spanish|French",
+   "elective_area": false,
+   "head_staff_key": "westlund"
+  },
+  {
+   "dept_key": "wl",
+   "name": "World Language",
+   "subjects": [
+    "Literature / Language"
+   ],
+   "name_include": "Spanish|French",
+   "name_exclude": null,
+   "elective_area": false,
+   "head_staff_key": "osullivan"
+  },
+  {
+   "dept_key": "pe",
+   "name": "PE",
+   "subjects": [
+    "PE",
+    "Dance Fitness"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": true,
+   "head_staff_key": "mcwhorter"
+  },
+  {
+   "dept_key": "art",
+   "name": "Art",
+   "subjects": [
+    "Art"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": true,
+   "head_staff_key": "heming"
+  },
+  {
+   "dept_key": "pa",
+   "name": "Performing Arts",
+   "subjects": [
+    "Orchestra",
+    "Band",
+    "Choir",
+    "Dance",
+    "Theatre & Film",
+    "Music & Theatre",
+    "Theatre",
+    "Film"
+   ],
+   "name_include": null,
+   "name_exclude": null,
+   "elective_area": true,
+   "head_staff_key": "rotz"
+  }
+ ],
+ "staff": [
+  {
+   "staff_key": "bevington",
+   "display_name": "George Bevington",
+   "department": "English",
+   "room": "108",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "ledford",
+   "display_name": "Yvette Ledford",
+   "department": "English",
+   "room": "122",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "lee",
+   "display_name": "Jonathan Lee",
+   "department": "English",
+   "room": "117",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "listenbee",
+   "display_name": "Tiffani Listenbee",
+   "department": "English",
+   "room": "116",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "owens",
+   "display_name": "Alicia Owens",
+   "department": "English",
+   "room": "123",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "parker",
+   "display_name": "Chris Parker",
+   "department": "English",
+   "room": "109",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "vancamp",
+   "display_name": "Lauren VanCamp",
+   "department": "English and Literature",
+   "room": "121",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "wwilliams",
+   "display_name": "Wanda Williams",
+   "department": "English",
+   "room": "322",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "gibson",
+   "display_name": "Bella Gibson",
+   "department": "Math",
+   "room": "317",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "daugherty",
+   "display_name": "Robert Daugherty",
+   "department": "Math",
+   "room": "323",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "joiner",
+   "display_name": "Lateria Joiner",
+   "department": "Math",
+   "room": "309",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "jones",
+   "display_name": "Laura Jones",
+   "department": "Math",
+   "room": "315",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "lawrence",
+   "display_name": "Elece Lawrence",
+   "department": "Math",
+   "room": "305",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "ross",
+   "display_name": "Trent Ross",
+   "department": "Math",
+   "room": "311",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "searcy",
+   "display_name": "Kevin Searcy",
+   "department": "Math",
+   "room": "321",
+   "map_measures": [
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "edwards",
+   "display_name": "Candice Edwards",
+   "department": "Social Studies",
+   "room": "210",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "hyder",
+   "display_name": "Jimmy Hyder",
+   "department": "Social Studies",
+   "room": "223",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "mmousadis",
+   "display_name": "Michael Mousadis",
+   "department": "Social Studies",
+   "room": "221",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "postel",
+   "display_name": "Alyssa Postel",
+   "department": "Social Studies",
+   "room": "209",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "schneider",
+   "display_name": "Darin Schneider",
+   "department": "Social Studies and Tools",
+   "room": "215",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "trotter",
+   "display_name": "Mendy Trotter",
+   "department": "Social Studies",
+   "room": "211",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "wilmer",
+   "display_name": "Da'Nall Wilmer",
+   "department": "Social Studies",
+   "room": "214",
+   "map_measures": [
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "chou",
+   "display_name": "Rachel Chou",
+   "department": "Science",
+   "room": "220",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "curry",
+   "display_name": "Sheronka Curry",
+   "department": "Science",
+   "room": "316",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "hutchings",
+   "display_name": "Mike Hutchings",
+   "department": "Science",
+   "room": "304",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "moody",
+   "display_name": "Nikki Moody",
+   "department": "Science",
+   "room": "204",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "lmousadis",
+   "display_name": "Louisa Mousadis",
+   "department": "Science",
+   "room": "320",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "rozier",
+   "display_name": "Mike Rozier",
+   "department": "Science",
+   "room": "208",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "lwidener",
+   "display_name": "Leslie Widener",
+   "department": "Science",
+   "room": "216",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  },
+  {
+   "staff_key": "french",
+   "display_name": "Amber French",
+   "department": "Literature",
+   "room": "120",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "furlough",
+   "display_name": "Ryan Furlough",
+   "department": "Literature",
+   "room": "105",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "khoury",
+   "display_name": "Meri Khoury",
+   "department": "Literature and Tools",
+   "room": "103",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "milton",
+   "display_name": "Zuhaila Milton",
+   "department": "Spanish",
+   "room": "203",
+   "map_measures": [
+    "Language Usage",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "osullivan",
+   "display_name": "Patricia O'Sullivan",
+   "department": "French",
+   "room": "205",
+   "map_measures": [
+    "Language Usage",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "tarraso",
+   "display_name": "Rosa Tarraso",
+   "department": "Spanish",
+   "room": "202",
+   "map_measures": [
+    "Language Usage",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "westlund",
+   "display_name": "George Westlund",
+   "department": "Literature",
+   "room": "104",
+   "map_measures": [
+    "Reading",
+    "Language Usage"
+   ]
+  },
+  {
+   "staff_key": "marshall",
+   "display_name": "Chuck Marshall",
+   "department": "Robotics",
+   "room": "312",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "barnhart",
+   "display_name": "Hannah Barnhart",
+   "department": "Theatre",
+   "room": "R168",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "calloway",
+   "display_name": "Gina Calloway",
+   "department": "Orchestra",
+   "room": "R162",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "hill",
+   "display_name": "Liz Hill",
+   "department": "Choir",
+   "room": "R363",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "ljohnson",
+   "display_name": "La'Dreauna Johnson",
+   "department": "Dance",
+   "room": "R261",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "morgan",
+   "display_name": "Valerie Morgan",
+   "department": "Band",
+   "room": "R164",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "rotz",
+   "display_name": "Stephen Rotz",
+   "department": "Choir",
+   "room": "R363",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "nwidener",
+   "display_name": "Nicholas Widener",
+   "department": "Film & Video",
+   "room": "B112",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "heming",
+   "display_name": "Ryan Heming",
+   "department": "Art",
+   "room": "D503",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "vallecillo",
+   "display_name": "Allie Vallecillo",
+   "department": "Art",
+   "room": "D505",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "davis",
+   "display_name": "Ryan Davis",
+   "department": "PE",
+   "room": "Gym",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "fritts",
+   "display_name": "Pete Fritts",
+   "department": "PE",
+   "room": "Gym",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "mcgarrah",
+   "display_name": "Bill McGarrah",
+   "department": "PE",
+   "room": "Gym",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "mcwhorter",
+   "display_name": "Eileen McWhorter",
+   "department": "PE",
+   "room": "Gym",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "sneed",
+   "display_name": "Melissa Sneed-McCard",
+   "department": "PE",
+   "room": "Gym",
+   "map_measures": [
+    "Math",
+    "Reading"
+   ]
+  },
+  {
+   "staff_key": "richmond",
+   "display_name": "Dana Richmond",
+   "department": "Learning Strategies",
+   "room": "302",
+   "map_measures": [
+    "Reading",
+    "Math"
+   ]
+  }
+ ],
+ "admins": [
+  {
+   "admin_key": "principal",
+   "display_name": "Jessica Parsons",
+   "role": "principal",
+   "scope": "",
+   "email": null
+  },
+  {
+   "admin_key": "ap",
+   "display_name": "Shannon Jackson",
+   "role": "assistant_principal",
+   "scope": "",
+   "email": null
+  },
+  {
+   "admin_key": "williams",
+   "display_name": "Naima Williams",
+   "role": "counselor",
+   "scope": "7",
+   "email": "naima.williams@woodward.edu"
+  },
+  {
+   "admin_key": "draper",
+   "display_name": "Meredith Draper",
+   "role": "counselor",
+   "scope": "8",
+   "email": "meredith.draper@woodward.edu"
+  },
+  {
+   "admin_key": "it",
+   "display_name": "IT Help Desk",
+   "role": "it",
+   "scope": "",
+   "email": null
+  }
+ ],
+ "elective_areas": {
+  "Orchestra": "calloway",
+  "Band": "morgan",
+  "Choir": "hill",
+  "Art": "heming",
+  "Dance": "ljohnson"
+ },
+ "sections": [
+  {
+   "section_id": "bevington|A|8|English 8|EP",
+   "staff_key": "bevington",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "bevington|B|8|English 8|EP",
+   "staff_key": "bevington",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "bevington|C|8|English 8|EP",
+   "staff_key": "bevington",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "bevington|E|8|English 8|EP",
+   "staff_key": "bevington",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "bevington|F|8|English 8|EP",
+   "staff_key": "bevington",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ledford|A|7|English 7|CP",
+   "staff_key": "ledford",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "ledford|B|7|English 7|EP",
+   "staff_key": "ledford",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ledford|C|7|English 7|EP",
+   "staff_key": "ledford",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ledford|E|7|English 7|EP",
+   "staff_key": "ledford",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ledford|G|7|English 7|CP",
+   "staff_key": "ledford",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "lee|B|8|English 8|HP",
+   "staff_key": "lee",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "lee|D|8|English 8|EP",
+   "staff_key": "lee",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lee|E|8|English 8|HP",
+   "staff_key": "lee",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "lee|F|8|English 8|HP",
+   "staff_key": "lee",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "listenbee|A|8|English 8|HP",
+   "staff_key": "listenbee",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "listenbee|C|8|English 8|CP",
+   "staff_key": "listenbee",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "listenbee|D|8|English 8|CP",
+   "staff_key": "listenbee",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "listenbee|F|8|English 8|HP",
+   "staff_key": "listenbee",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "listenbee|G|8|English 8|HP",
+   "staff_key": "listenbee",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "owens|A|7|English 7|HP",
+   "staff_key": "owens",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "owens|B|7|English 7|HP",
+   "staff_key": "owens",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "owens|D|7|English 7|EP",
+   "staff_key": "owens",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "owens|F|7|English 7|EP",
+   "staff_key": "owens",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "owens|G|7|English 7|EP",
+   "staff_key": "owens",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "parker|A|7|English 7|TP",
+   "staff_key": "parker",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "parker|B|7|English 7|TP",
+   "staff_key": "parker",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "parker|D|7|English 7|TP",
+   "staff_key": "parker",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "parker|F|8|English 8|TP",
+   "staff_key": "parker",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "parker|G|8|English 8|TP",
+   "staff_key": "parker",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "vancamp|B|8|English 8|TP",
+   "staff_key": "vancamp",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "vancamp|C|7|Literature 7|TP",
+   "staff_key": "vancamp",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "vancamp|D|8|Literature 8|TP",
+   "staff_key": "vancamp",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "vancamp|E|8|Literature 8|TP",
+   "staff_key": "vancamp",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "vancamp|G|7|Literature 7|TP",
+   "staff_key": "vancamp",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "wwilliams|E|7|English 7|HP",
+   "staff_key": "wwilliams",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "wwilliams|F|7|English 7|HP",
+   "staff_key": "wwilliams",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "English 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "wwilliams|G|8|English 8|EP",
+   "staff_key": "wwilliams",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "English 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "gibson|A|8|Algebra 1|CP",
+   "staff_key": "gibson",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "gibson|B|7|Pre-Algebra|HP",
+   "staff_key": "gibson",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "gibson|F|8|Algebra 1|CP",
+   "staff_key": "gibson",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "gibson|G|8|Algebra 1|CP",
+   "staff_key": "gibson",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "daugherty|B|7|Pre-Algebra|HP",
+   "staff_key": "daugherty",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "daugherty|C|7|Pre-Algebra|HP",
+   "staff_key": "daugherty",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "daugherty|D|7|Pre-Algebra|HP",
+   "staff_key": "daugherty",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "daugherty|E|8|Algebra 1|HP",
+   "staff_key": "daugherty",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "daugherty|G|8|Algebra 1|HP",
+   "staff_key": "daugherty",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "joiner|B|8|Fundamentals of Algebra|TP",
+   "staff_key": "joiner",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Fundamentals of Algebra",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "joiner|C|8|Fundamentals of Algebra|TP",
+   "staff_key": "joiner",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Fundamentals of Algebra",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "joiner|E|7|Pre-Algebra|TP",
+   "staff_key": "joiner",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "joiner|F|7|Pre-Algebra|TP",
+   "staff_key": "joiner",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "joiner|G|8|Algebra 1|TP",
+   "staff_key": "joiner",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "jones|B|8|Algebra 1|CP",
+   "staff_key": "jones",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "jones|C|8|Algebra 1|EP",
+   "staff_key": "jones",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "jones|E|8|Algebra 1|EP",
+   "staff_key": "jones",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "jones|F|8|Algebra 1|EP",
+   "staff_key": "jones",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "jones|G|8|Algebra 1|CP",
+   "staff_key": "jones",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "lawrence|A|8|Algebra 1|EP",
+   "staff_key": "lawrence",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lawrence|B|8|Algebra 1|EP",
+   "staff_key": "lawrence",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lawrence|D|8|Algebra 1|EP",
+   "staff_key": "lawrence",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lawrence|E|8|Geometry|HP",
+   "staff_key": "lawrence",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Geometry",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "lawrence|G|8|Algebra 1|EP",
+   "staff_key": "lawrence",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Algebra 1",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ross|A|7|Pre-Algebra|EP",
+   "staff_key": "ross",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ross|C|7|Algebra 1|HP",
+   "staff_key": "ross",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Algebra 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "ross|D|7|Algebra 1|HP",
+   "staff_key": "ross",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Algebra 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "ross|F|7|Pre-Algebra|EP",
+   "staff_key": "ross",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "ross|G|7|Pre-Algebra|EP",
+   "staff_key": "ross",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "searcy|A|7|Pre-Algebra|CP",
+   "staff_key": "searcy",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "searcy|B|7|Pre-Algebra|EP",
+   "staff_key": "searcy",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "searcy|D|7|Pre-Algebra|CP",
+   "staff_key": "searcy",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "searcy|E|7|Pre-Algebra|EP",
+   "staff_key": "searcy",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "searcy|F|7|Pre-Algebra|CP",
+   "staff_key": "searcy",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Pre-Algebra",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "edwards|A|7|Social Studies 7|HP",
+   "staff_key": "edwards",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "edwards|B|7|Social Studies 7|EP",
+   "staff_key": "edwards",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "edwards|D|7|Social Studies 7|HP",
+   "staff_key": "edwards",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "edwards|F|7|Social Studies 7|HP",
+   "staff_key": "edwards",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "edwards|G|7|Social Studies 7|HP",
+   "staff_key": "edwards",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "hyder|A|7|Social Studies 7|EP",
+   "staff_key": "hyder",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "hyder|C|7|Social Studies 7|EP",
+   "staff_key": "hyder",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "hyder|D|7|Social Studies 7|EP",
+   "staff_key": "hyder",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "hyder|E|7|Social Studies 7|CP",
+   "staff_key": "hyder",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "hyder|G|7|Social Studies 7|CP",
+   "staff_key": "hyder",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "mmousadis|A|8|U.S. History 8|TP",
+   "staff_key": "mmousadis",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "mmousadis|D|8|U.S. History 8|TP",
+   "staff_key": "mmousadis",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "mmousadis|E|7|Social Studies 7|TP",
+   "staff_key": "mmousadis",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "mmousadis|F|7|Social Studies 7|TP",
+   "staff_key": "mmousadis",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "mmousadis|G|7|Social Studies 7|TP",
+   "staff_key": "mmousadis",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "postel|A|8|U.S. History 8|CP",
+   "staff_key": "postel",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "postel|B|8|U.S. History 8|CP",
+   "staff_key": "postel",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "postel|C|8|U.S. History 8|CP",
+   "staff_key": "postel",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "postel|E|7|Social Studies 7|EP",
+   "staff_key": "postel",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "postel|G|7|Social Studies 7|EP",
+   "staff_key": "postel",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Social Studies 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "schneider|A|8|U.S. History 8|EP",
+   "staff_key": "schneider",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "schneider|B|8|U.S. History 8|EP",
+   "staff_key": "schneider",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "schneider|D|7,8|Tools 7/8|CP",
+   "staff_key": "schneider",
+   "block": "D",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Tools 7/8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "schneider|F|8|U.S. History 8|EP",
+   "staff_key": "schneider",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "schneider|G|7,8|Tools 7/8|CP",
+   "staff_key": "schneider",
+   "block": "G",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Tools 7/8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "trotter|B|8|Civics/Economics 8|HP",
+   "staff_key": "trotter",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Civics/Economics 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "trotter|D|8|Civics/Economics 8|HP",
+   "staff_key": "trotter",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Civics/Economics 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "trotter|E|8|Civics/Economics 8|HP",
+   "staff_key": "trotter",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Civics/Economics 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "trotter|G|8|Civics/Economics 8|HP",
+   "staff_key": "trotter",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Civics/Economics 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "wilmer|A|8|U.S. History 8|EP",
+   "staff_key": "wilmer",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "wilmer|C|8|U.S. History 8|EP",
+   "staff_key": "wilmer",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "wilmer|E|8|U.S. History 8|EP",
+   "staff_key": "wilmer",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "wilmer|F|8|U.S. History 8|EP",
+   "staff_key": "wilmer",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "wilmer|G|8|U.S. History 8|EP",
+   "staff_key": "wilmer",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "U.S. History 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "chou|A|7|Science 7|HP",
+   "staff_key": "chou",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "chou|B|7|Science 7|HP",
+   "staff_key": "chou",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "chou|C|8|Physical Science 8|CP",
+   "staff_key": "chou",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "chou|E|8|Physical Science 8|CP",
+   "staff_key": "chou",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "chou|G|8|Physical Science 8|CP",
+   "staff_key": "chou",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "curry|B|8|Physical Science 8|TP",
+   "staff_key": "curry",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "curry|C|7|Science 7|TP",
+   "staff_key": "curry",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "curry|D|7|Science 7|TP",
+   "staff_key": "curry",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "curry|F|8|Physical Science 8|TP",
+   "staff_key": "curry",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "curry|G|8|Physical Science 8|TP",
+   "staff_key": "curry",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "hutchings|B|8|Physical Science 8|HP",
+   "staff_key": "hutchings",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "hutchings|C|8|Physical Science 8|HP",
+   "staff_key": "hutchings",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "hutchings|E|8|Physical Science 8|EP",
+   "staff_key": "hutchings",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "hutchings|F|8|Physical Science 8|HP",
+   "staff_key": "hutchings",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "hutchings|G|8|Physical Science 8|HP",
+   "staff_key": "hutchings",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "moody|A|8|Physical Science 8|EP",
+   "staff_key": "moody",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "moody|B|8|Physical Science 8|EP",
+   "staff_key": "moody",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "moody|E|7|Science 7|CP",
+   "staff_key": "moody",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "moody|F|7|Science 7|CP",
+   "staff_key": "moody",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "lmousadis|B|7|Science 7|EP",
+   "staff_key": "lmousadis",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lmousadis|C|7|Science 7|EP",
+   "staff_key": "lmousadis",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lmousadis|D|7|Science 7|EP",
+   "staff_key": "lmousadis",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lmousadis|F|7|Science 7|EP",
+   "staff_key": "lmousadis",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lmousadis|G|7|Science 7|EP",
+   "staff_key": "lmousadis",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "rozier|A|8|Physical Science 8|EP",
+   "staff_key": "rozier",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "rozier|B|8|Physical Science 8|EP",
+   "staff_key": "rozier",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "rozier|C|8|Physical Science 8|EP",
+   "staff_key": "rozier",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "rozier|F|8|Physical Science 8|EP",
+   "staff_key": "rozier",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "rozier|G|8|Physical Science 8|EP",
+   "staff_key": "rozier",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Physical Science 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lwidener|B|7|Science 7|EP",
+   "staff_key": "lwidener",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lwidener|C|7|Science 7|HP",
+   "staff_key": "lwidener",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "lwidener|D|7|Science 7|HP",
+   "staff_key": "lwidener",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "lwidener|F|7|Science 7|EP",
+   "staff_key": "lwidener",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "lwidener|G|7|Science 7|HP",
+   "staff_key": "lwidener",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Science 7",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "french|B|7|Literature 7|EP",
+   "staff_key": "french",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "french|D|7|Literature 7|EP",
+   "staff_key": "french",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "french|F|7|Literature 7|EP",
+   "staff_key": "french",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "french|G|7|Literature 7|EP",
+   "staff_key": "french",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "furlough|B|7|Literature 7|EP",
+   "staff_key": "furlough",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "furlough|C|7|Literature 7|EP",
+   "staff_key": "furlough",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Literature 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "furlough|D|8|Literature 8|EP",
+   "staff_key": "furlough",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "furlough|F|8|Literature 8|EP",
+   "staff_key": "furlough",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "furlough|G|8|Literature 8|EP",
+   "staff_key": "furlough",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "khoury|A|7,8|Tools 7/8|CP",
+   "staff_key": "khoury",
+   "block": "A",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Tools 7/8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "khoury|B|7,8|Tools 7/8|CP",
+   "staff_key": "khoury",
+   "block": "B",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Tools 7/8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "khoury|C|8|Literature 8|CP",
+   "staff_key": "khoury",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "khoury|E|8|Literature 8|CP",
+   "staff_key": "khoury",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "khoury|F|8|Literature 8|CP",
+   "staff_key": "khoury",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "CP",
+   "cap": 18
+  },
+  {
+   "section_id": "milton|A|8|Spanish 8|EP",
+   "staff_key": "milton",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Spanish 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "milton|C|8|Spanish 8|HP",
+   "staff_key": "milton",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Spanish 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "milton|D|8|Spanish 8|HP",
+   "staff_key": "milton",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Spanish 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "milton|E|8|Spanish 8|EP",
+   "staff_key": "milton",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Spanish 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "milton|G|8|Spanish 8|EP",
+   "staff_key": "milton",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Spanish 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "osullivan|B|7|French 1|HP",
+   "staff_key": "osullivan",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "French 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "osullivan|D|8|French 8|EP",
+   "staff_key": "osullivan",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "French 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "osullivan|E|8|French 8|HP",
+   "staff_key": "osullivan",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "French 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "osullivan|F|7|French 7|EP",
+   "staff_key": "osullivan",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "French 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "tarraso|A|7|Spanish 7|EP",
+   "staff_key": "tarraso",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Spanish 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "tarraso|B|7|Spanish 7|EP",
+   "staff_key": "tarraso",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Spanish 7",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "tarraso|D|7|Spanish 1|HP",
+   "staff_key": "tarraso",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Spanish 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "tarraso|E|7|Spanish 1|HP",
+   "staff_key": "tarraso",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Spanish 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "tarraso|G|7|Spanish 1|HP",
+   "staff_key": "tarraso",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Spanish 1",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "westlund|A|8|Literature 8|HP",
+   "staff_key": "westlund",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "westlund|D|8|Literature 8|HP",
+   "staff_key": "westlund",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "westlund|E|8|Literature 8|EP",
+   "staff_key": "westlund",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "EP",
+   "cap": 18
+  },
+  {
+   "section_id": "westlund|G|8|Literature 8|HP",
+   "staff_key": "westlund",
+   "block": "G",
+   "grades": [
+    8
+   ],
+   "course_name": "Literature 8",
+   "level": "HP",
+   "cap": 18
+  },
+  {
+   "section_id": "marshall|A|8|Applied Robotics|None",
+   "staff_key": "marshall",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Applied Robotics",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "marshall|B|8|Advanced Robotics Team|None",
+   "staff_key": "marshall",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Advanced Robotics Team",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "marshall|D|7|Intro to Robotics|None",
+   "staff_key": "marshall",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Intro to Robotics",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "marshall|E|7|Code, Design & Engineering|None",
+   "staff_key": "marshall",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Code, Design & Engineering",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "marshall|F|7|Code, Design & Engineering|None",
+   "staff_key": "marshall",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Code, Design & Engineering",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "barnhart|A|7|Theatre 7|None",
+   "staff_key": "barnhart",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Theatre 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "barnhart|C|8|Technical Theatre|None",
+   "staff_key": "barnhart",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Technical Theatre",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "barnhart|D|8|Theatre 8|None",
+   "staff_key": "barnhart",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Theatre 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "barnhart|F|8|Performance Ensemble 8|None",
+   "staff_key": "barnhart",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Performance Ensemble 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "calloway|A|7,8|Concert Orchestra|None",
+   "staff_key": "calloway",
+   "block": "A",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Concert Orchestra",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "calloway|D|7,8|Advanced Orchestra|None",
+   "staff_key": "calloway",
+   "block": "D",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Advanced Orchestra",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "hill|C|7,8|Treble Choir|None",
+   "staff_key": "hill",
+   "block": "C",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Treble Choir",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "ljohnson|A|8|Advanced Dance 8|None",
+   "staff_key": "ljohnson",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Advanced Dance 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "ljohnson|B|7|Dance 7|None",
+   "staff_key": "ljohnson",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Dance 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "ljohnson|D|8|Dance 8|None",
+   "staff_key": "ljohnson",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Dance 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "ljohnson|E|7|Dance 7|None",
+   "staff_key": "ljohnson",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Dance 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "ljohnson|F|8|Dance 8|None",
+   "staff_key": "ljohnson",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Dance 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "ljohnson|G|7|Dance Fitness|None",
+   "staff_key": "ljohnson",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Dance Fitness",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "morgan|A|7,8|Eagle Band|None",
+   "staff_key": "morgan",
+   "block": "A",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Eagle Band",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "morgan|C|7,8|Honor Band|None",
+   "staff_key": "morgan",
+   "block": "C",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Honor Band",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "morgan|E|7,8|Cadet Band|None",
+   "staff_key": "morgan",
+   "block": "E",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Cadet Band",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "rotz|A|7,8|Men's Choir|None",
+   "staff_key": "rotz",
+   "block": "A",
+   "grades": [
+    7,
+    8
+   ],
+   "course_name": "Men's Choir",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "nwidener|A|7|Intro Film & Video 7|None",
+   "staff_key": "nwidener",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Intro Film & Video 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "nwidener|D|8|Film & Video 8|None",
+   "staff_key": "nwidener",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Film & Video 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "heming|B|8|Advanced Art 8|None",
+   "staff_key": "heming",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Advanced Art 8",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "heming|D|8|Drawing & Painting 8|None",
+   "staff_key": "heming",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Drawing & Painting 8",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "heming|E|8|Advanced Art 8|None",
+   "staff_key": "heming",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Advanced Art 8",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "heming|F|8|Advanced Art 8|None",
+   "staff_key": "heming",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Advanced Art 8",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "vallecillo|A|7|2D Design 7|None",
+   "staff_key": "vallecillo",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "2D Design 7",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "vallecillo|B|7|Foundations of Art 7|None",
+   "staff_key": "vallecillo",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Foundations of Art 7",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "vallecillo|D|8|Sculpture 8|None",
+   "staff_key": "vallecillo",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Sculpture 8",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "vallecillo|E|7|Foundations of Art 7|None",
+   "staff_key": "vallecillo",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Foundations of Art 7",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "vallecillo|G|7|Foundations of Art 7|None",
+   "staff_key": "vallecillo",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Foundations of Art 7",
+   "level": null,
+   "cap": 18
+  },
+  {
+   "section_id": "davis|A|8|Boys Life 8|None",
+   "staff_key": "davis",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Life 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "davis|B|8|Boys Life 8|None",
+   "staff_key": "davis",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Life 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "davis|C|8|Boys Life 8|None",
+   "staff_key": "davis",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Life 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "davis|D|8|Boys Life 8|None",
+   "staff_key": "davis",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Life 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "fritts|C|7|Boys General Fitness 7|None",
+   "staff_key": "fritts",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Boys General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "fritts|D|7|Boys General Fitness 7|None",
+   "staff_key": "fritts",
+   "block": "D",
+   "grades": [
+    7
+   ],
+   "course_name": "Boys General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "fritts|E|7|Boys General Fitness 7|None",
+   "staff_key": "fritts",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Boys General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "fritts|G|7|Boys General Fitness 7|None",
+   "staff_key": "fritts",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Boys General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcgarrah|A|8|Boys Sports 8|None",
+   "staff_key": "mcgarrah",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Sports 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcgarrah|B|8|Boys Sports 8|None",
+   "staff_key": "mcgarrah",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Sports 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcgarrah|C|8|Boys Sports 8|None",
+   "staff_key": "mcgarrah",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Boys Sports 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcgarrah|F|7|Boys General Fitness 7|None",
+   "staff_key": "mcgarrah",
+   "block": "F",
+   "grades": [
+    7
+   ],
+   "course_name": "Boys General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcwhorter|A|8|Girls Sports 8|None",
+   "staff_key": "mcwhorter",
+   "block": "A",
+   "grades": [
+    8
+   ],
+   "course_name": "Girls Sports 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcwhorter|B|8|Girls Sports 8|None",
+   "staff_key": "mcwhorter",
+   "block": "B",
+   "grades": [
+    8
+   ],
+   "course_name": "Girls Sports 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "mcwhorter|E|8|Girls Sports 8|None",
+   "staff_key": "mcwhorter",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Girls Sports 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "sneed|C|7|Girls General Fitness 7|None",
+   "staff_key": "sneed",
+   "block": "C",
+   "grades": [
+    7
+   ],
+   "course_name": "Girls General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "sneed|D|8|Girls Life 8|None",
+   "staff_key": "sneed",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Girls Life 8",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "sneed|E|7|Girls General Fitness 7|None",
+   "staff_key": "sneed",
+   "block": "E",
+   "grades": [
+    7
+   ],
+   "course_name": "Girls General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "sneed|G|7|Girls General Fitness 7|None",
+   "staff_key": "sneed",
+   "block": "G",
+   "grades": [
+    7
+   ],
+   "course_name": "Girls General Fitness 7",
+   "level": null,
+   "cap": 28
+  },
+  {
+   "section_id": "richmond|A|7|Strategies 7|TP",
+   "staff_key": "richmond",
+   "block": "A",
+   "grades": [
+    7
+   ],
+   "course_name": "Strategies 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "richmond|B|7|Strategies 7|TP",
+   "staff_key": "richmond",
+   "block": "B",
+   "grades": [
+    7
+   ],
+   "course_name": "Strategies 7",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "richmond|C|8|Strategies 8|TP",
+   "staff_key": "richmond",
+   "block": "C",
+   "grades": [
+    8
+   ],
+   "course_name": "Strategies 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "richmond|D|8|Strategies 8|TP",
+   "staff_key": "richmond",
+   "block": "D",
+   "grades": [
+    8
+   ],
+   "course_name": "Strategies 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "richmond|E|8|Strategies 8|TP",
+   "staff_key": "richmond",
+   "block": "E",
+   "grades": [
+    8
+   ],
+   "course_name": "Strategies 8",
+   "level": "TP",
+   "cap": 18
+  },
+  {
+   "section_id": "richmond|F|8|Strategies 8|TP",
+   "staff_key": "richmond",
+   "block": "F",
+   "grades": [
+    8
+   ],
+   "course_name": "Strategies 8",
+   "level": "TP",
+   "cap": 18
+  }
+ ],
+ "course_progression": [
+  {
+   "subject": "Art",
+   "course_name": "2D Design 7",
+   "next_course": "advart8"
+  },
+  {
+   "subject": "Art",
+   "course_name": "Advanced Art 8",
+   "next_course": "ds1"
+  },
+  {
+   "subject": "Art",
+   "course_name": "Drawing & Painting 8",
+   "next_course": "ds1"
+  },
+  {
+   "subject": "Art",
+   "course_name": "Foundations of Art 7",
+   "next_course": "advart8"
+  },
+  {
+   "subject": "Art",
+   "course_name": "Sculpture 8",
+   "next_course": "ds1"
+  },
+  {
+   "subject": "Band",
+   "course_name": "Cadet Band",
+   "next_course": "cw"
+  },
+  {
+   "subject": "Band",
+   "course_name": "Eagle Band",
+   "next_course": "cw"
+  },
+  {
+   "subject": "Band",
+   "course_name": "Honor Band",
+   "next_course": "sw"
+  },
+  {
+   "subject": "Choir",
+   "course_name": "Men's Choir",
+   "next_course": "chor"
+  },
+  {
+   "subject": "Choir",
+   "course_name": "Treble Choir",
+   "next_course": "chor"
+  },
+  {
+   "subject": "Dance",
+   "course_name": "Advanced Dance 8",
+   "next_course": "idance"
+  },
+  {
+   "subject": "Dance",
+   "course_name": "Dance 7",
+   "next_course": "d8"
+  },
+  {
+   "subject": "Dance",
+   "course_name": "Dance 8",
+   "next_course": "idance"
+  },
+  {
+   "subject": "English",
+   "course_name": "English 7",
+   "next_course": "e8"
+  },
+  {
+   "subject": "English",
+   "course_name": "English 8",
+   "next_course": "en1"
+  },
+  {
+   "subject": "Film",
+   "course_name": "Film & Video 8",
+   "next_course": "broad"
+  },
+  {
+   "subject": "Film",
+   "course_name": "Intro Film & Video 7",
+   "next_course": "film8"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "French 1",
+   "next_course": "fre8"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "French 7",
+   "next_course": "fre8"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "French 8",
+   "next_course": "fre2"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "Literature 7",
+   "next_course": "lit8"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "Literature 8",
+   "next_course": "spa1"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "Spanish 1",
+   "next_course": "spa8"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "Spanish 7",
+   "next_course": "spa8"
+  },
+  {
+   "subject": "Literature / Language",
+   "course_name": "Spanish 8",
+   "next_course": "spa2"
+  },
+  {
+   "subject": "Math",
+   "course_name": "Algebra 1",
+   "next_course": "alg1"
+  },
+  {
+   "subject": "Math",
+   "course_name": "Fundamentals of Algebra",
+   "next_course": "alg1"
+  },
+  {
+   "subject": "Math",
+   "course_name": "Geometry",
+   "next_course": "alg2h"
+  },
+  {
+   "subject": "Math",
+   "course_name": "Pre-Algebra",
+   "next_course": "fundalg8"
+  },
+  {
+   "subject": "Orchestra",
+   "course_name": "Advanced Orchestra",
+   "next_course": "phil"
+  },
+  {
+   "subject": "Orchestra",
+   "course_name": "Concert Orchestra",
+   "next_course": "chamb"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Boys General Fitness 7",
+   "next_course": "pcs8"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Boys Life 8",
+   "next_course": "dfit9"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Boys Sports 8",
+   "next_course": "pcs9"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Dance Fitness",
+   "next_course": "dfit8"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Girls General Fitness 7",
+   "next_course": "pcs8"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Girls Life 8",
+   "next_course": "dfit9"
+  },
+  {
+   "subject": "PE",
+   "course_name": "Girls Sports 8",
+   "next_course": "pcs9"
+  },
+  {
+   "subject": "Robotics",
+   "course_name": "Code, Design & Engineering",
+   "next_course": "cde"
+  },
+  {
+   "subject": "Robotics",
+   "course_name": "Intro to Robotics",
+   "next_course": "applrob"
+  },
+  {
+   "subject": "Science",
+   "course_name": "Physical Science 8",
+   "next_course": "bio"
+  },
+  {
+   "subject": "Science",
+   "course_name": "Science 7",
+   "next_course": "ps8"
+  },
+  {
+   "subject": "Social Studies",
+   "course_name": "Civics/Economics 8",
+   "next_course": "mwh"
+  },
+  {
+   "subject": "Social Studies",
+   "course_name": "Social Studies 7",
+   "next_course": "amh8"
+  },
+  {
+   "subject": "Social Studies",
+   "course_name": "U.S. History 8",
+   "next_course": "gov"
+  },
+  {
+   "subject": "Theatre",
+   "course_name": "Performance Ensemble 8",
+   "next_course": "acting"
+  },
+  {
+   "subject": "Theatre",
+   "course_name": "Technical Theatre",
+   "next_course": "stage"
+  },
+  {
+   "subject": "Theatre",
+   "course_name": "Theatre 7",
+   "next_course": "theatre8"
+  },
+  {
+   "subject": "Theatre",
+   "course_name": "Theatre 8",
+   "next_course": "acting"
+  }
+ ]
+}

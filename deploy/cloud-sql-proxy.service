@@ -1,0 +1,15 @@
+# /etc/systemd/system/cloud-sql-proxy.service
+# Connects the on-premise server to Cloud SQL over an encrypted, IAM-authorized tunnel.
+# The service account key (or workload identity) needs the "Cloud SQL Client" role only.
+[Unit]
+Description=Cloud SQL Auth Proxy for the WAMS portal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=wams
+ExecStart=/usr/local/bin/cloud-sql-proxy --address 127.0.0.1 --port 5432 --credentials-file /etc/wams-portal/cloudsql-sa.json PROJECT_ID:REGION:INSTANCE_NAME
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

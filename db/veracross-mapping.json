@@ -1,0 +1,51 @@
+{
+  "_read_me": "How Veracross API records map to the portal. IT: confirm each path and field name against the Veracross Data API documentation for your school (Settings > API in Veracross) and adjust here; no code changes are needed. Dotted names reach into nested objects.",
+  "school_level_filter": { "field": "school_level", "values": ["Middle School"] },
+  "grades": [7, 8],
+  "students": {
+    "path": "/students",
+    "query": { "grade_level": "7,8" },
+    "fields": { "id": "id", "first_name": "first_name", "preferred_name": "preferred_name", "last_name": "last_name", "email": "email_1", "student_number": "id", "grade": "current_grade_level", "homeroom": "homeroom", "advisor": "advisor_id", "status": "enrollment_status" }
+  },
+  "relationships": {
+    "path": "/relationships",
+    "fields": { "student_id": "person_id", "parent_id": "related_person_id", "relationship": "relationship", "portal_access": "parent_portal_access", "can_sign": "custody" },
+    "parent_relationships": ["Mother", "Father", "Parent", "Guardian", "Stepmother", "Stepfather", "Legal Guardian"]
+  },
+  "parents": {
+    "path": "/parents",
+    "fields": { "id": "id", "first_name": "first_name", "last_name": "last_name", "email": "email_1" }
+  },
+  "staff": {
+    "path": "/staff_faculty",
+    "fields": { "id": "id", "first_name": "first_name", "last_name": "last_name", "email": "email_1", "roles": "roles" },
+    "role_map": {
+      "Middle School Principal": "principal",
+      "Middle School Assistant Principal": "assistant_principal",
+      "Middle School Counselor": "counselor",
+      "Department Chair": "dept_head",
+      "Faculty": "teacher",
+      "IT": "it"
+    }
+  },
+  "classes": {
+    "path": "/classes",
+    "query": { "school_year": "{SCHOOL_YEAR_START}" },
+    "fields": { "id": "id", "name": "description", "course_name": "course.description", "subject": "subject.description", "level": "level", "block": "block", "teacher_id": "primary_teacher_id", "grade_levels": "grade_levels" }
+  },
+  "enrollments": {
+    "path": "/enrollments",
+    "query": { "school_year": "{SCHOOL_YEAR_START}" },
+    "fields": { "class_id": "class_id", "student_id": "student_id", "status": "status" }
+  },
+  "grades_s1": {
+    "enabled": false,
+    "path": "/report_card_grades",
+    "query": { "grading_period": "Semester 1" },
+    "fields": { "student_id": "person_id", "class_id": "class_id", "grade": "letter_grade" }
+  },
+  "course_requests_out": {
+    "api_path": "/course_requests",
+    "file_columns": ["Student ID", "Student Number", "Last Name", "First Name", "Grade Next Year", "Course Number", "Course Name", "Level", "Request Type", "Alternate Rank", "Semester"]
+  }
+}
