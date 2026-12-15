@@ -10,7 +10,7 @@ a{color:var(--red)}
 .topin{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
 .wm{display:flex;flex-direction:column;line-height:1;letter-spacing:.14em}
-.wm b{font-size:17px;font-weight:800}.wm span{font-size:10px;font-weight:600;letter-spacing:.32em;margin-top:3px}
+.wm{white-space:nowrap}.wm b{font-size:17px;font-weight:800}.wm span{font-size:17px;font-weight:500;letter-spacing:.479em;margin-top:2px} /* ACADEMY spaced to match WOODWARD's width */
 .sub{font-size:14px;font-weight:500;border-left:1px solid rgba(255,255,255,.4);padding-left:14px}
 .tn{display:flex;gap:18px;align-items:center;font-size:14px}
 .tn .tl{color:#fff;font-weight:600}
