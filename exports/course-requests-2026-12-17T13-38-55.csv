@@ -1,0 +1,10 @@
+Student ID,Student Number,Last Name,First Name,Grade Next Year,Course Number,Course Name,Level,Request Type,Alternate Rank,Semester
+test-S2,204588,Patel,Jonah,8,,English 8,HP,Core,,Year
+test-S2,204588,Patel,Jonah,8,,Geometry,HP,Core,,Year
+test-S2,204588,Patel,Jonah,8,,Physical Science 8,HP,Core,,Year
+test-S2,204588,Patel,Jonah,8,,American History,EP,Core,,Year
+test-S2,204588,Patel,Jonah,8,,Literature 8,EP,Core,,Year
+test-S2,204588,Patel,Jonah,8,,Physical Conditioning for Life,EP,Core,,Year
+test-S2,204588,Patel,Jonah,8,,Honor Band,EP,Elective,1,Year
+test-S2,204588,Patel,Jonah,8,,"Code, Design & Engineering",EP,Elective,2,Year
+test-S2,204588,Patel,Jonah,8,,Advanced Robotics Team,EP,Alternate,1,Year

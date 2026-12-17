@@ -44,15 +44,18 @@ export async function saveChanges(id, body, meta = {}) {
   // ------------------------------------------------------------ facts for checking (read as the system)
   const sids = new Set();
   for (const c of changes) {
-    const m = c.k === 'rq' || c.k === 'pfc' ? (c.v || {}).sid : c.key.split('|')[0];
+    const m = ['rq', 'pfc', 'sr'].includes(c.k) ? (c.v || {}).sid : c.key.split('|')[0];
     if (m && !['sub', 'cfg', 'urd', 'rml', 'fb', 'arch'].includes(c.k)) sids.add(m);
   }
   for (const a of adds) if (STREAM_KINDS[a.k].by === 'sid') sids.add(a.key);
-  const facts = await loadFacts(id, [...sids], changes);
-  for (const c of changes) if ((c.k === 'rq' || c.k === 'pfc') && !c.v) {
+  let facts = await loadFacts(id, [...sids], changes);
+  // A deleted request or review names its student only in the saved row: load that student too.
+  let more = false;
+  for (const c of changes) if (['rq', 'pfc', 'sr'].includes(c.k) && !c.v) {
     const o = facts.old(c.k, c.key);
-    if (o?.sid) sids.add(o.sid);
+    if (o?.sid && !sids.has(o.sid)) { sids.add(o.sid); more = true; }
   }
+  if (more) facts = await loadFacts(id, [...sids], changes);
 
   const { rules, streams } = makeChecker(id, facts);
   const writes = [];
@@ -192,6 +195,7 @@ async function loadFacts(id, sids, changes) {
       fin: sid => fins.some(f => f.rkey === sid),
       canSee: sid => id.isAdmin || access.some(a => a.sid === sid),
       teaches: sid => access.some(a => a.sid === sid && a.reason === 'teacher'),
+      headOf: sid => access.some(a => a.sid === sid && a.reason === 'dept_head'),
       staffExists: k => staffKeys.has(k),
       familyTeacher: k => famTeachers.has(k),
       areas,

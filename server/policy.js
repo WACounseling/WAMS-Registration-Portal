@@ -39,6 +39,22 @@ export function makeChecker(id, facts) {
       if (v === null && ownsClass(sid, +i)) return 'allow';     // a teacher's new recommendation clears the old decision
       return 'Only the department head or the Principal and AP can decide level changes.';
     },
+    // A student asked for a level and the teacher kept a different one. The department head
+    // approves the student's request, denies it, or sends it to the Principal and AP.
+    sr(key, v, old) {
+      const r = v || old;
+      if (!r || !r.sid || r.i == null) return 'Review is missing its student or class.';
+      if (old && v && (old.sid !== v.sid || +old.i !== +v.i)) return 'A review cannot move to another class.';
+      if (v && !['approved', 'denied', 'admin'].includes(v.st)) return 'Unknown decision.';
+      if (v && v.st !== 'admin' && v.c && (!validCourse(v.c) || !LEVELS.includes(v.l ?? ''))) return 'Unknown course or level.';
+      if (dec) return 'allow';
+      const e = facts.enrollment(r.sid, +r.i);
+      if (e && isHeadOf(e.dept_key)) {
+        if (old && old.st === 'admin') return 'This request is with the Principal and Assistant Principal.';
+        return 'allow';
+      }
+      return 'Only the department head or the Principal and AP can decide a student request.';
+    },
     sub(key) {
       const t = key.split('|')[0];
       if (dec || t === id.staffKey) return 'allow';
@@ -48,7 +64,7 @@ export function makeChecker(id, facts) {
       if (admin) return 'allow';
       if (student(sid)) {
         if (facts.fin(sid)) return 'This plan has final approval. Ask for a change instead.';
-        if (v && (!['2Y', '1Y2S'].includes(v.plan) || (v.p || []).length > 3 || (v.alts || []).length > 3)) return 'Invalid elective plan.';
+        if (v && (!['2Y', '1Y2S'].includes(v.plan) || (v.p || []).length > 4 || (v.alts || []).length > 3)) return 'Invalid elective plan.';
         if (v && [...(v.p || []), ...(v.alts || [])].some(x => x && x.c && !validCourse(x.c))) return 'Unknown course.';
         return 'allow';
       }
@@ -147,7 +163,7 @@ export function makeChecker(id, facts) {
     msg: (sid, item) => {
       if (admin) return 'allow';
       if (fam(sid)) return item && item.fam ? 'allow' : 'Family messages must be visible to the family.';
-      if (facts.teaches(sid)) return 'allow';
+      if (facts.teaches(sid) || facts.headOf(sid)) return 'allow';
       return 'Not allowed.';
     },
     wvx: sid => (guardian(sid) || admin ? 'allow' : isStaff ? 'drop' : 'Not allowed.'),

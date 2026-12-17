@@ -1,0 +1,20 @@
+Student ID,Student Number,Last Name,First Name,Grade Next Year,Course Number,Course Name,Level,Request Type,Alternate Rank,Semester
+test-G817,198789,Fischer,Harper,9,2003,English 1,EP,Core,,Year
+test-G817,198789,Fischer,Harper,9,2107,Geometry,EP,Core,,Year
+test-G817,198789,Fischer,Harper,9,2305,Biology,HP,Core,,Year
+test-G817,198789,Fischer,Harper,9,2203,U.S. Government/Economics,EP,Core,,Year
+test-G817,198789,Fischer,Harper,9,2409,French 2,EP,Core,,Year
+test-G817,198789,Fischer,Harper,9,2703,Concert Winds,HP,Elective,1,Year
+test-G817,198789,Fischer,Harper,9,2651 / 2652,Intro to Digital Technology,EP,Elective,2,Semester
+test-G817,198789,Fischer,Harper,9,2064,Intro to Photojournalism & Graphic Design,EP,Elective,3,Semester
+test-G817,198789,Fischer,Harper,9,2769 / 2770,Introduction to Stagecraft,EP,Alternate,1,Semester
+test-G817,198789,Fischer,Harper,9,2709,Intro to Music Production,EP,Alternate,2,Semester
+test-G822,198874,Rivera,Destiny,9,2005,English 1,HP,Core,,Year
+test-G822,198874,Rivera,Destiny,9,2107,Geometry,EP,Core,,Year
+test-G822,198874,Rivera,Destiny,9,2303,Biology,EP,Core,,Year
+test-G822,198874,Rivera,Destiny,9,2203,U.S. Government/Economics,EP,Core,,Year
+test-G822,198874,Rivera,Destiny,9,2441,Spanish 2,EP,Core,,Year
+test-G822,198874,Rivera,Destiny,9,2745,Intermediate Dance,EP,Elective,1,Year
+test-G822,198874,Rivera,Destiny,9,2769 / 2770,Introduction to Stagecraft,EP,Elective,2,Semester
+test-G822,198874,Rivera,Destiny,9,2709,Intro to Music Production,EP,Elective,3,Semester
+test-G822,198874,Rivera,Destiny,9,2619,Debate,EP,Alternate,1,Semester

@@ -1,1 +1,964 @@
-{"e8": {"id": "e8", "n": "English 8", "sj": "English", "g": "8", "t": "Y", "lv": {"CP": "", "EP": "", "HP": "", "TP": ""}}, "prealg8": {"id": "prealg8", "n": "Pre-Algebra", "sj": "Math", "g": "8", "t": "Y", "lv": {"CP": "", "EP": "", "HP": "", "TP": ""}}, "fundalg8": {"id": "fundalg8", "n": "Fundamentals of Algebra", "sj": "Math", "g": "8", "t": "Y", "lv": {"TP": ""}}, "alg8": {"id": "alg8", "n": "Algebra 1", "sj": "Math", "g": "8", "t": "Y", "lv": {"CP": "", "EP": "", "HP": "", "TP": ""}}, "geo8": {"id": "geo8", "n": "Geometry", "sj": "Math", "g": "8", "t": "Y", "lv": {"HP": ""}}, "ps8": {"id": "ps8", "n": "Physical Science 8", "sj": "Science", "g": "8", "t": "Y", "lv": {"CP": "", "EP": "", "HP": "", "TP": ""}}, "amh8": {"id": "amh8", "n": "American History", "sj": "Social Studies", "g": "8", "t": "Y", "lv": {"CP": "", "EP": "", "TP": ""}}, "civ8": {"id": "civ8", "n": "Civics & Economics", "sj": "Social Studies", "g": "8", "t": "Y", "lv": {"HP": ""}}, "lit8": {"id": "lit8", "n": "Literature 8", "sj": "Literature / Language", "g": "8", "t": "Y", "lv": {"CP": "", "EP": "", "HP": "", "TP": ""}}, "spa8": {"id": "spa8", "n": "Spanish 8", "sj": "Literature / Language", "g": "8", "t": "Y", "lv": {"EP": "", "HP": ""}}, "fre8": {"id": "fre8", "n": "French 8", "sj": "Literature / Language", "g": "8", "t": "Y", "lv": {"EP": "", "HP": ""}}, "pcs8": {"id": "pcs8", "n": "Physical Conditioning for Sports", "sj": "PE", "g": "8", "t": "Y", "lv": {"EP": ""}}, "pcl8": {"id": "pcl8", "n": "Physical Conditioning for Life", "sj": "PE", "g": "8", "t": "Y", "lv": {"EP": ""}}, "dfit8": {"id": "dfit8", "n": "Dance Fitness", "sj": "PE", "g": "8", "t": "Y", "lv": {"EP": ""}}, "d8": {"id": "d8", "n": "8 Dance", "sj": "Dance", "g": "8", "t": "Y", "lv": {"EP": ""}}, "advd8": {"id": "advd8", "n": "Advanced Dance", "sj": "Dance", "g": "8", "t": "Y", "lv": {"EP": ""}}, "advorch": {"id": "advorch", "n": "Advanced Orchestra", "sj": "Orchestra", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "concorch": {"id": "concorch", "n": "Concert Orchestra", "sj": "Orchestra", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "honorband": {"id": "honorband", "n": "Honor Band", "sj": "Band", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "cadetband": {"id": "cadetband", "n": "Cadet Band", "sj": "Band", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "eagleband": {"id": "eagleband", "n": "Eagle Band", "sj": "Band", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "treble": {"id": "treble", "n": "Treble Choir", "sj": "Choir", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "mens": {"id": "mens", "n": "Men's Choir", "sj": "Choir", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "advart8": {"id": "advart8", "n": "Advanced Art", "sj": "Art", "g": "8", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": ""}}, "drawpaint8": {"id": "drawpaint8", "n": "Drawing & Painting", "sj": "Art", "g": "8", "t": "S", "el": 1, "ap": 0, "lv": {"EP": ""}}, "sculpt8": {"id": "sculpt8", "n": "Sculpture & 3D Design", "sj": "Art", "g": "8", "t": "S", "el": 1, "ap": 0, "lv": {"EP": ""}}, "theatre8": {"id": "theatre8", "n": "Theatre 8", "sj": "Theatre & Film", "g": "8", "t": "S", "el": 1, "ap": 0, "lv": {"EP": ""}}, "techth8": {"id": "techth8", "n": "Technical Theatre", "sj": "Theatre & Film", "g": "8", "t": "Y", "el": 1, "ap": 0, "lv": {"EP": ""}}, "film8": {"id": "film8", "n": "Film & Video Production", "sj": "Theatre & Film", "g": "8", "t": "S", "el": 1, "ap": 0, "lv": {"EP": ""}}, "introrob": {"id": "introrob", "n": "Intro to Robotics", "sj": "Robotics & Engineering", "g": "8", "t": "Y", "el": 1, "ap": 0, "lv": {"EP": ""}}, "applrob": {"id": "applrob", "n": "Applied Robotics", "sj": "Robotics & Engineering", "g": "8", "t": "Y", "el": 1, "ap": 0, "lv": {"EP": ""}}, "advrob": {"id": "advrob", "n": "Advanced Robotics Team", "sj": "Robotics & Engineering", "g": "8", "t": "Y", "el": 1, "ap": 0, "lv": {"EP": ""}}, "cde": {"id": "cde", "n": "Code, Design & Engineering", "sj": "Robotics & Engineering", "g": "8", "t": "Y", "el": 1, "ap": 0, "lv": {"EP": ""}}, "tools": {"id": "tools", "n": "Tools", "sj": "Study Support", "g": "8", "t": "S", "el": 1, "ap": 1, "adm": 1, "lv": {"EP": ""}}, "ss8": {"id": "ss8", "n": "Study Strategies", "sj": "Study Support", "g": "8", "t": "Y", "el": 1, "ap": 0, "lv": {"TP": ""}}, "en1": {"id": "en1", "n": "English 1", "sj": "English", "g": "9", "t": "Y", "lv": {"CP": "2001", "EP": "2003", "HP": "2005"}}, "alg1": {"id": "alg1", "n": "Algebra 1", "sj": "Math", "g": "9", "t": "Y", "lv": {"CP": "2101", "EP": "2103"}}, "geo": {"id": "geo", "n": "Geometry", "sj": "Math", "g": "9", "t": "Y", "lv": {"CP": "2105", "EP": "2107", "HP": "2109"}}, "alg2h": {"id": "alg2h", "n": "Algebra 2", "sj": "Math", "g": "9", "t": "Y", "lv": {"HP": "2117"}}, "bio": {"id": "bio", "n": "Biology", "sj": "Science", "g": "9", "t": "Y", "lv": {"CP": "2301", "EP": "2303", "HP": "2305"}}, "gov": {"id": "gov", "n": "U.S. Government/Economics", "sj": "Social Studies", "g": "9", "t": "Y", "lv": {"CP": "2201", "EP": "2203"}}, "mwh": {"id": "mwh", "n": "Modern World History", "sj": "Social Studies", "g": "9", "t": "Y", "lv": {"CP": "2205", "EP": "2207", "HP": "2209"}}, "spa1": {"id": "spa1", "n": "Spanish 1", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"CP": "2433", "EP": "2435", "HP": "2437"}}, "spa2": {"id": "spa2", "n": "Spanish 2", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"EP": "2441", "HP": "2443"}}, "fre1": {"id": "fre1", "n": "French 1", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"EP": "2403", "HP": "2405"}}, "fre2": {"id": "fre2", "n": "French 2", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"EP": "2409", "HP": "2411"}}, "ger1": {"id": "ger1", "n": "German 1", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"EP": "2465", "HP": "2467"}}, "jpn1": {"id": "jpn1", "n": "Japanese 1", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"EP": "2483", "HP": "2485"}}, "chn1": {"id": "chn1", "n": "Mandarin Chinese 1", "sj": "Literature / Language", "g": "9", "t": "Y", "lv": {"EP": "2499", "HP": "2501"}}, "pcs9": {"id": "pcs9", "n": "Physical Conditioning for Sports", "sj": "PE", "g": "9", "t": "S", "lv": {"CP": "2633 / 2634"}}, "dfit9": {"id": "dfit9", "n": "Dance Fitness", "sj": "PE", "g": "9", "t": "S", "lv": {"CP": "2637 / 2638"}}, "bdance": {"id": "bdance", "n": "Beginning Dance", "sj": "Dance", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": "2743"}}, "idance": {"id": "idance", "n": "Intermediate Dance", "sj": "Dance", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": "2745"}}, "adance": {"id": "adance", "n": "Advanced Dance", "sj": "Dance", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"HP": "2747"}}, "cfw": {"id": "cfw", "n": "Concert Fundamentals Winds", "sj": "Band", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": "2701"}}, "cw": {"id": "cw", "n": "Concert Winds", "sj": "Band", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"HP": "2703"}}, "sw": {"id": "sw", "n": "Symphonic Winds", "sj": "Band", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"HP": "2705"}}, "chamb": {"id": "chamb", "n": "Chamber Orchestra", "sj": "Orchestra", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": "2719", "HP": "2721"}}, "phil": {"id": "phil", "n": "Philharmonia", "sj": "Orchestra", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"HP": "2723"}}, "sm": {"id": "sm", "n": "String Machine", "sj": "Orchestra", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"HP": "2725"}}, "chor": {"id": "chor", "n": "Choraliers", "sj": "Choir", "g": "9", "t": "Y", "el": 1, "ap": 1, "lv": {"EP": "2729", "HP": "2731"}}, "ds1": {"id": "ds1", "n": "Design Studio 1", "sj": "Art", "g": "9", "t": "S", "el": 1, "ap": 1, "lv": {"EP": "2801"}}, "draw1": {"id": "draw1", "n": "Drawing 1", "sj": "Art", "g": "9", "t": "S", "el": 1, "ap": 1, "lv": {"EP": "2803"}}, "sc1": {"id": "sc1", "n": "Sculpture 1", "sj": "Art", "g": "9", "t": "S", "el": 1, "ap": 1, "lv": {"EP": "2805"}}, "fib1": {"id": "fib1", "n": "Fiber Arts 1", "sj": "Art", "g": "9", "t": "S", "el": 1, "ap": 1, "lv": {"EP": "2811"}}, "cer1": {"id": "cer1", "n": "Ceramics 1", "sj": "Art", "g": "9", "t": "S", "el": 1, "ap": 1, "lv": {"EP": "2831"}}, "ff": {"id": "ff", "n": "Freshman Foundations", "sj": "Study Support", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"CP": "2629 / 2630"}}, "idt": {"id": "idt", "n": "Intro to Digital Technology", "sj": "Computer Science", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2651 / 2652", "HP": "2653 / 2654"}}, "cyber": {"id": "cyber", "n": "Cybersecurity", "sj": "Computer Science", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2671", "HP": "2673"}}, "ai": {"id": "ai", "n": "Artificial Intelligence", "sj": "Computer Science", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2682", "HP": "2684"}}, "ase": {"id": "ase", "n": "Intro to Applied Science & Engineering", "sj": "Computer Science", "g": "9", "t": "Y", "el": 1, "ap": 0, "lv": {"EP": "2681", "HP": "2683"}}, "debate": {"id": "debate", "n": "Debate", "sj": "Debate & Journalism", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2619", "HP": "2621"}}, "journ": {"id": "journ", "n": "Introduction to Journalism", "sj": "Debate & Journalism", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2061", "HP": "2063"}}, "photoj": {"id": "photoj", "n": "Intro to Photojournalism & Graphic Design", "sj": "Debate & Journalism", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2064", "HP": "2066"}}, "musprod": {"id": "musprod", "n": "Intro to Music Production", "sj": "Music & Theatre", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2709"}}, "guitar": {"id": "guitar", "n": "Beginning/Intermediate Guitar", "sj": "Music & Theatre", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2713 / 2714"}}, "acting": {"id": "acting", "n": "Beginning Acting", "sj": "Music & Theatre", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2755 / 2756"}}, "stage": {"id": "stage", "n": "Introduction to Stagecraft", "sj": "Music & Theatre", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2769 / 2770"}}, "broad": {"id": "broad", "n": "Intro to Broadcast & Video Production", "sj": "Music & Theatre", "g": "9", "t": "S", "el": 1, "ap": 0, "lv": {"EP": "2779 / 2780"}}}
+{
+ "e8": {
+  "id": "e8",
+  "n": "English 8",
+  "sj": "English",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "CP": "",
+   "EP": "",
+   "HP": "",
+   "TP": ""
+  }
+ },
+ "prealg8": {
+  "id": "prealg8",
+  "n": "Pre-Algebra",
+  "sj": "Math",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "CP": "",
+   "EP": "",
+   "HP": "",
+   "TP": ""
+  }
+ },
+ "fundalg8": {
+  "id": "fundalg8",
+  "n": "Fundamentals of Algebra",
+  "sj": "Math",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "TP": ""
+  }
+ },
+ "alg8": {
+  "id": "alg8",
+  "n": "Algebra 1",
+  "sj": "Math",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "CP": "",
+   "EP": "",
+   "HP": "",
+   "TP": ""
+  }
+ },
+ "geo8": {
+  "id": "geo8",
+  "n": "Geometry",
+  "sj": "Math",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "HP": ""
+  }
+ },
+ "ps8": {
+  "id": "ps8",
+  "n": "Physical Science 8",
+  "sj": "Science",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "CP": "",
+   "EP": "",
+   "HP": "",
+   "TP": ""
+  }
+ },
+ "amh8": {
+  "id": "amh8",
+  "n": "American History",
+  "sj": "Social Studies",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "CP": "",
+   "EP": "",
+   "TP": ""
+  }
+ },
+ "civ8": {
+  "id": "civ8",
+  "n": "Civics & Economics",
+  "sj": "Social Studies",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "HP": ""
+  }
+ },
+ "lit8": {
+  "id": "lit8",
+  "n": "Literature 8",
+  "sj": "Literature / Language",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "CP": "",
+   "EP": "",
+   "HP": "",
+   "TP": ""
+  }
+ },
+ "spa8": {
+  "id": "spa8",
+  "n": "Spanish 8",
+  "sj": "Literature / Language",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": "",
+   "HP": ""
+  }
+ },
+ "fre8": {
+  "id": "fre8",
+  "n": "French 8",
+  "sj": "Literature / Language",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": "",
+   "HP": ""
+  }
+ },
+ "pcs8": {
+  "id": "pcs8",
+  "n": "Physical Conditioning for Sports",
+  "sj": "PE",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": ""
+  }
+ },
+ "pcl8": {
+  "id": "pcl8",
+  "n": "Physical Conditioning for Life",
+  "sj": "PE",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": ""
+  }
+ },
+ "dfit8": {
+  "id": "dfit8",
+  "n": "Dance Fitness",
+  "sj": "PE",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": ""
+  }
+ },
+ "d8": {
+  "id": "d8",
+  "n": "8 Dance",
+  "sj": "Dance",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": ""
+  }
+ },
+ "advd8": {
+  "id": "advd8",
+  "n": "Advanced Dance",
+  "sj": "Dance",
+  "g": "8",
+  "t": "Y",
+  "lv": {
+   "EP": ""
+  }
+ },
+ "advorch": {
+  "id": "advorch",
+  "n": "Advanced Orchestra",
+  "sj": "Orchestra",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "concorch": {
+  "id": "concorch",
+  "n": "Concert Orchestra",
+  "sj": "Orchestra",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "honorband": {
+  "id": "honorband",
+  "n": "Honor Band",
+  "sj": "Band",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "cadetband": {
+  "id": "cadetband",
+  "n": "Cadet Band",
+  "sj": "Band",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "eagleband": {
+  "id": "eagleband",
+  "n": "Eagle Band",
+  "sj": "Band",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "treble": {
+  "id": "treble",
+  "n": "Treble Choir",
+  "sj": "Choir",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "mens": {
+  "id": "mens",
+  "n": "Men's Choir",
+  "sj": "Choir",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "advart8": {
+  "id": "advart8",
+  "n": "Advanced Art",
+  "sj": "Art",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "drawpaint8": {
+  "id": "drawpaint8",
+  "n": "Drawing & Painting",
+  "sj": "Art",
+  "g": "8",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "sculpt8": {
+  "id": "sculpt8",
+  "n": "Sculpture & 3D Design",
+  "sj": "Art",
+  "g": "8",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "theatre8": {
+  "id": "theatre8",
+  "n": "Theatre 8",
+  "sj": "Theatre & Film",
+  "g": "8",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "techth8": {
+  "id": "techth8",
+  "n": "Technical Theatre",
+  "sj": "Theatre & Film",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "film8": {
+  "id": "film8",
+  "n": "Film & Video Production",
+  "sj": "Theatre & Film",
+  "g": "8",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "introrob": {
+  "id": "introrob",
+  "n": "Intro to Robotics",
+  "sj": "Robotics & Engineering",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "applrob": {
+  "id": "applrob",
+  "n": "Applied Robotics",
+  "sj": "Robotics & Engineering",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "advrob": {
+  "id": "advrob",
+  "n": "Advanced Robotics Team",
+  "sj": "Robotics & Engineering",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "cde": {
+  "id": "cde",
+  "n": "Code, Design & Engineering",
+  "sj": "Robotics & Engineering",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "tools": {
+  "id": "tools",
+  "n": "Tools",
+  "sj": "Study Support",
+  "g": "8",
+  "t": "S",
+  "el": 1,
+  "ap": 1,
+  "adm": 1,
+  "lv": {
+   "EP": ""
+  }
+ },
+ "ss8": {
+  "id": "ss8",
+  "n": "Study Strategies",
+  "sj": "Study Support",
+  "g": "8",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "TP": ""
+  }
+ },
+ "en1": {
+  "id": "en1",
+  "n": "English 1",
+  "sj": "English",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2001",
+   "EP": "2003",
+   "HP": "2005"
+  }
+ },
+ "alg1": {
+  "id": "alg1",
+  "n": "Algebra 1",
+  "sj": "Math",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2101",
+   "EP": "2103"
+  }
+ },
+ "geo": {
+  "id": "geo",
+  "n": "Geometry",
+  "sj": "Math",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2105",
+   "EP": "2107",
+   "HP": "2109"
+  }
+ },
+ "alg2h": {
+  "id": "alg2h",
+  "n": "Algebra 2",
+  "sj": "Math",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "HP": "2117"
+  }
+ },
+ "bio": {
+  "id": "bio",
+  "n": "Biology",
+  "sj": "Science",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2301",
+   "EP": "2303",
+   "HP": "2305"
+  }
+ },
+ "gov": {
+  "id": "gov",
+  "n": "U.S. Government/Economics",
+  "sj": "Social Studies",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2201",
+   "EP": "2203"
+  }
+ },
+ "mwh": {
+  "id": "mwh",
+  "n": "Modern World History",
+  "sj": "Social Studies",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2205",
+   "EP": "2207",
+   "HP": "2209"
+  }
+ },
+ "spa1": {
+  "id": "spa1",
+  "n": "Spanish 1",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "CP": "2433",
+   "EP": "2435",
+   "HP": "2437"
+  }
+ },
+ "spa2": {
+  "id": "spa2",
+  "n": "Spanish 2",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2441",
+   "HP": "2443"
+  }
+ },
+ "fre1": {
+  "id": "fre1",
+  "n": "French 1",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2403",
+   "HP": "2405"
+  }
+ },
+ "fre2": {
+  "id": "fre2",
+  "n": "French 2",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2409",
+   "HP": "2411"
+  }
+ },
+ "ger1": {
+  "id": "ger1",
+  "n": "German 1",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2465",
+   "HP": "2467"
+  }
+ },
+ "jpn1": {
+  "id": "jpn1",
+  "n": "Japanese 1",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2483",
+   "HP": "2485"
+  }
+ },
+ "chn1": {
+  "id": "chn1",
+  "n": "Mandarin Chinese 1",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2499",
+   "HP": "2501"
+  }
+ },
+ "pcs9": {
+  "id": "pcs9",
+  "n": "Physical Conditioning for Sports",
+  "sj": "PE",
+  "g": "9",
+  "t": "S",
+  "lv": {
+   "CP": "2633 / 2634"
+  }
+ },
+ "dfit9": {
+  "id": "dfit9",
+  "n": "Dance Fitness",
+  "sj": "PE",
+  "g": "9",
+  "t": "S",
+  "lv": {
+   "CP": "2637 / 2638"
+  }
+ },
+ "bdance": {
+  "id": "bdance",
+  "n": "Beginning Dance",
+  "sj": "Dance",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2743"
+  }
+ },
+ "idance": {
+  "id": "idance",
+  "n": "Intermediate Dance",
+  "sj": "Dance",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2745"
+  }
+ },
+ "adance": {
+  "id": "adance",
+  "n": "Advanced Dance",
+  "sj": "Dance",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "HP": "2747"
+  }
+ },
+ "cfw": {
+  "id": "cfw",
+  "n": "Concert Fundamentals Winds",
+  "sj": "Band",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2701"
+  }
+ },
+ "cw": {
+  "id": "cw",
+  "n": "Concert Winds",
+  "sj": "Band",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "HP": "2703"
+  }
+ },
+ "sw": {
+  "id": "sw",
+  "n": "Symphonic Winds",
+  "sj": "Band",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "HP": "2705"
+  }
+ },
+ "chamb": {
+  "id": "chamb",
+  "n": "Chamber Orchestra",
+  "sj": "Orchestra",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2719",
+   "HP": "2721"
+  }
+ },
+ "phil": {
+  "id": "phil",
+  "n": "Philharmonia",
+  "sj": "Orchestra",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "HP": "2723"
+  }
+ },
+ "sm": {
+  "id": "sm",
+  "n": "String Machine",
+  "sj": "Orchestra",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "HP": "2725"
+  }
+ },
+ "chor": {
+  "id": "chor",
+  "n": "Choraliers",
+  "sj": "Choir",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2729",
+   "HP": "2731"
+  }
+ },
+ "ds1": {
+  "id": "ds1",
+  "n": "Design Studio 1",
+  "sj": "Art",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2801"
+  }
+ },
+ "draw1": {
+  "id": "draw1",
+  "n": "Drawing 1",
+  "sj": "Art",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2803"
+  }
+ },
+ "sc1": {
+  "id": "sc1",
+  "n": "Sculpture 1",
+  "sj": "Art",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2805"
+  }
+ },
+ "fib1": {
+  "id": "fib1",
+  "n": "Fiber Arts 1",
+  "sj": "Art",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2811"
+  }
+ },
+ "cer1": {
+  "id": "cer1",
+  "n": "Ceramics 1",
+  "sj": "Art",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 1,
+  "lv": {
+   "EP": "2831"
+  }
+ },
+ "ff": {
+  "id": "ff",
+  "n": "Freshman Foundations",
+  "sj": "Study Support",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "CP": "2629 / 2630"
+  }
+ },
+ "idt": {
+  "id": "idt",
+  "n": "Intro to Digital Technology",
+  "sj": "Computer Science",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2651 / 2652",
+   "HP": "2653 / 2654"
+  }
+ },
+ "cyber": {
+  "id": "cyber",
+  "n": "Cybersecurity",
+  "sj": "Computer Science",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2671",
+   "HP": "2673"
+  }
+ },
+ "ai": {
+  "id": "ai",
+  "n": "Artificial Intelligence",
+  "sj": "Computer Science",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2682",
+   "HP": "2684"
+  }
+ },
+ "ase": {
+  "id": "ase",
+  "n": "Intro to Applied Science & Engineering",
+  "sj": "Computer Science",
+  "g": "9",
+  "t": "Y",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2681",
+   "HP": "2683"
+  }
+ },
+ "debate": {
+  "id": "debate",
+  "n": "Debate",
+  "sj": "Debate & Journalism",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2619",
+   "HP": "2621"
+  }
+ },
+ "journ": {
+  "id": "journ",
+  "n": "Introduction to Journalism",
+  "sj": "Debate & Journalism",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2061",
+   "HP": "2063"
+  }
+ },
+ "photoj": {
+  "id": "photoj",
+  "n": "Intro to Photojournalism & Graphic Design",
+  "sj": "Debate & Journalism",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2064",
+   "HP": "2066"
+  }
+ },
+ "musprod": {
+  "id": "musprod",
+  "n": "Intro to Music Production",
+  "sj": "Music & Theatre",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2709"
+  }
+ },
+ "guitar": {
+  "id": "guitar",
+  "n": "Beginning/Intermediate Guitar",
+  "sj": "Music & Theatre",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2713 / 2714"
+  }
+ },
+ "acting": {
+  "id": "acting",
+  "n": "Beginning Acting",
+  "sj": "Music & Theatre",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2755 / 2756"
+  }
+ },
+ "stage": {
+  "id": "stage",
+  "n": "Introduction to Stagecraft",
+  "sj": "Music & Theatre",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2769 / 2770"
+  }
+ },
+ "broad": {
+  "id": "broad",
+  "n": "Intro to Broadcast & Video Production",
+  "sj": "Music & Theatre",
+  "g": "9",
+  "t": "S",
+  "el": 1,
+  "ap": 0,
+  "lv": {
+   "EP": "2779 / 2780"
+  }
+ },
+ "clit9": {
+  "id": "clit9",
+  "n": "Contemporary Literature",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "EP": "2031"
+  }
+ },
+ "mclit9": {
+  "id": "mclit9",
+  "n": "Multicultural Literature",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "S",
+  "lv": {
+   "EP": "2033 / 2034"
+  }
+ },
+ "nolang9": {
+  "id": "nolang9",
+  "n": "No language in 9th grade",
+  "sj": "Literature / Language",
+  "g": "9",
+  "t": "Y",
+  "lv": {
+   "": ""
+  },
+  "none": 1
+ }
+}

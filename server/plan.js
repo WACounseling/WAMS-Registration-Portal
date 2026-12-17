@@ -25,10 +25,13 @@ export function requestsFor(sid, enrollments, recs, wv, el, cfg) {
   for (const e of enrollments) {
     if (!e.next_course || !CATALOG[e.next_course]) continue;
     let c = e.next_course, l = fitLevel(e.next_course, e.level);
+    // Rising 9th graders in Literature (not a language) start with no language; language is optional.
+    if (e.subject === 'Literature / Language' && CATALOG[e.next_course]?.g === '9' && !/Spanish|French/.test(e.course_name || '')) { c = 'nolang9'; l = ''; }
     const r = recs[sid + '|' + e.idx];
     if (r && r.c && CATALOG[r.c]) { c = r.c; l = r.l ?? l; }
     if (wv && wv.st === 'approved' && wv.i === e.idx && wv.to?.c) { c = wv.to.c; l = wv.to.l; }
     if (CATALOG[c]?.el) continue;          // electives come from the student's choices below
+    if (CATALOG[c]?.none) continue;        // no language: nothing to schedule (an extra elective is chosen below)
     out.push({ type: 'Core', course: c, level: l, rank: '' });
   }
   if (el) {

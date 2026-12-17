@@ -282,6 +282,10 @@ $$ SELECT EXISTS (SELECT 1 FROM wams.guardians WHERE sid = s AND parent_pid = wa
 CREATE OR REPLACE FUNCTION wams.teaches(s text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = wams, public AS
 $$ SELECT EXISTS (SELECT 1 FROM wams.student_access WHERE sid = s AND pid = wams.pid() AND reason = 'teacher') $$;
 
+-- Department head of one of the student's classes (they can message the family about a decision).
+CREATE OR REPLACE FUNCTION wams.heads_for(s text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = wams, public AS
+$$ SELECT EXISTS (SELECT 1 FROM wams.student_access WHERE sid = s AND pid = wams.pid() AND reason = 'dept_head') $$;
+
 CREATE OR REPLACE FUNCTION wams.is_staff_of(s text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = wams, public AS
 $$ SELECT EXISTS (SELECT 1 FROM wams.student_access WHERE sid = s AND pid = wams.pid()
                   AND reason IN ('teacher','dept_head','elective_area','request')) $$;
@@ -406,8 +410,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = wams, public AS $$
     WHEN k IN ('vx','vxs','rml','arch','fb','seen') THEN false
     WHEN s IS NULL THEN false
     WHEN k IN ('el','ap','wv','fin','un','pfc') AND wams.is_family_of(s) THEN true
-    WHEN k IN ('recs','dc','er','rq') AND wams.is_family_of(s) THEN true
-    WHEN k IN ('recs','dc','er','rq') AND wams.owns_class_row(sk, dk) THEN true
+    WHEN k IN ('recs','dc','er','rq','sr') AND wams.is_family_of(s) THEN true
+    WHEN k IN ('recs','dc','er','rq','sr') AND wams.owns_class_row(sk, dk) THEN true
     WHEN k = 'el' AND wams.is_staff_of(s) THEN true
     ELSE false END $$;
 
@@ -415,14 +419,18 @@ DROP POLICY IF EXISTS app_read ON records;
 CREATE POLICY app_read ON records FOR SELECT TO wams_app USING (wams.record_visible(kind, sid, staff_key, dept_key, owner_pid));
 DROP POLICY IF EXISTS app_ins ON records;
 CREATE POLICY app_ins ON records FOR INSERT TO wams_app WITH CHECK (wams.writable() AND (
-  wams.is_admin() OR (sid IS NOT NULL AND wams.can_see_student(sid)) OR (kind IN ('urd','dis') AND owner_pid = wams.pid()) OR kind = 'fb'));
+  wams.is_admin() OR (sid IS NOT NULL AND wams.can_see_student(sid)) OR (kind IN ('urd','dis') AND owner_pid = wams.pid()) OR kind = 'fb'
+  OR (kind = 'sub' AND staff_key IS NOT NULL AND staff_key = wams.my_staff_key())));
 DROP POLICY IF EXISTS app_upd ON records;
 CREATE POLICY app_upd ON records FOR UPDATE TO wams_app
-  USING (wams.writable() AND wams.record_visible(kind, sid, staff_key, dept_key, owner_pid))
-  WITH CHECK (wams.writable() AND (wams.is_admin() OR (sid IS NOT NULL AND wams.can_see_student(sid)) OR (kind IN ('urd','dis') AND owner_pid = wams.pid())));
+  USING (wams.writable() AND wams.record_visible(kind, sid, staff_key, dept_key, owner_pid)
+         AND (kind <> 'sub' OR wams.is_admin() OR staff_key = wams.my_staff_key()))
+  WITH CHECK (wams.writable() AND (wams.is_admin() OR (sid IS NOT NULL AND wams.can_see_student(sid)) OR (kind IN ('urd','dis') AND owner_pid = wams.pid())
+    OR (kind = 'sub' AND staff_key IS NOT NULL AND staff_key = wams.my_staff_key())));
 DROP POLICY IF EXISTS app_del ON records;
 CREATE POLICY app_del ON records FOR DELETE TO wams_app
-  USING (wams.writable() AND wams.record_visible(kind, sid, staff_key, dept_key, owner_pid));
+  USING (wams.writable() AND wams.record_visible(kind, sid, staff_key, dept_key, owner_pid)
+         AND (kind <> 'sub' OR wams.is_admin() OR staff_key = wams.my_staff_key()));
 -- Kinds only the Principal, AP (and IT for Veracross) may write, enforced again here.
 DROP POLICY IF EXISTS app_restrict ON records;
 CREATE POLICY app_restrict ON records AS RESTRICTIVE FOR ALL TO wams_app
@@ -437,8 +445,7 @@ DROP POLICY IF EXISTS app_read ON events;
 CREATE POLICY app_read ON events FOR SELECT TO wams_app USING (
   wams.is_admin()
   OR (kind = 'al'  AND sid IS NOT NULL AND wams.is_family_of(sid))
-  OR (kind = 'msg' AND sid IS NOT NULL AND (wams.is_family_of(sid) AND coalesce((data->>'fam')::int, 0) = 1
-                                            OR wams.teaches(sid)))
+  OR (kind = 'msg' AND sid IS NOT NULL AND (wams.is_family_of(sid) OR wams.teaches(sid) OR wams.heads_for(sid)))
   OR (kind = 'wvx' AND sid IS NOT NULL AND wams.is_family_of(sid))
   OR (kind = 'tal' AND staff_key = wams.my_staff_key()));
 DROP POLICY IF EXISTS app_ins ON events;
@@ -446,7 +453,7 @@ CREATE POLICY app_ins ON events FOR INSERT TO wams_app WITH CHECK (
   wams.writable() AND actor_pid = wams.pid() AND (
     kind IN ('aal','tal')
     OR (kind IN ('log','al') AND sid IS NOT NULL AND wams.can_see_student(sid))
-    OR (kind = 'msg' AND sid IS NOT NULL AND (wams.is_family_of(sid) OR wams.teaches(sid) OR wams.is_admin()))
+    OR (kind = 'msg' AND sid IS NOT NULL AND (wams.is_family_of(sid) OR wams.teaches(sid) OR wams.heads_for(sid) OR wams.is_admin()))
     OR (kind = 'wvx' AND sid IS NOT NULL AND (wams.is_family_of(sid) OR wams.is_admin()))
     OR (kind = 'vxl' AND (wams.is_decider() OR wams.has_role('it')))));
 

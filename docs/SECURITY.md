@@ -19,7 +19,7 @@ This is enforced in **two independent layers**, so a bug in one does not expose 
 | Student | Own plan only | Own electives and backups, until final approval |
 | Parent / guardian | Each of their own students (toggle between children) | Sign; questions; waiver requests; undo own signature before final approval |
 | Teacher | Students in classes they teach; electives in their own area | Recommendations for their own class rows only, with valid courses |
-| Department head | Their department's rows, courses and demand | Department decisions within scope |
+| Department head | Their department's rows, courses and demand | Department decisions within scope: teacher-recommended level changes, and student requests that do not match the teacher (approve, deny, or send to the Principal and AP; once sent, only the Principal or AP can decide). Can message the families of students in their department. Their comments are removed before data reaches a family. |
 | Counselor | All students (admin) | Admin tasks; not final approval |
 | Principal, Assistant Principal | Everything | Everything, including final approval, settings, roles, new school year |
 | IT | Everything, read-only for plans | Veracross sync/send, roles, "view as" |

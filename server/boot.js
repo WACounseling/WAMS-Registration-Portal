@@ -162,6 +162,8 @@ export async function buildBoot(id, { viewAs = null } = {}) {
       }
       // Nobody but staff sees which staff member approved what inside wv.log.
       for (const [sid, w] of Object.entries(S.wv)) if (familySids.has(sid) && w.log) S.wv[sid] = { ...w, log: w.log.map(({ cm, ...x }) => x) };
+      // Department head and admin comments on a student request are for staff only.
+      for (const [k, x] of Object.entries(S.sr || {})) if (familySids.has(x.sid)) { const { cm, scm, via, ...rest } = x; S.sr[k] = rest; }
     }
     function ownsRow(k) {
       const [sid, idx] = k.split('|');
@@ -172,6 +174,7 @@ export async function buildBoot(id, { viewAs = null } = {}) {
     for (const k of Object.keys(S)) if (S[k] && typeof S[k] === 'object' && !Array.isArray(S[k]) && k.length <= 5) {
       // Keep only rows for students this person can see (defence in depth on top of RLS).
       if (['recs', 'dc', 'er'].includes(k)) for (const key of Object.keys(S[k])) if (!visible.has(key.split('|')[0])) delete S[k][key];
+      if (k === 'sr') for (const key of Object.keys(S[k])) if (!visible.has(S[k][key]?.sid)) delete S[k][key];
     }
 
     return {

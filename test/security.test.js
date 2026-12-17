@@ -38,7 +38,7 @@ test('a parent sees only their own child', async () => {
   assert.deepEqual(b.S.log, {}); assert.deepEqual(b.S.seen, {}); assert.deepEqual(b.S.acc, []);
   for (const r of Object.values(b.S.recs)) assert.equal(r.int, undefined, 'internal teacher notes are removed');
   for (const f of Object.values(b.S.fin)) assert.equal(f.cm, undefined, 'internal approval comments are removed');
-  for (const thread of Object.values(b.S.msg)) for (const m of thread) assert.ok(m.fam, 'staff-only messages are hidden');
+  for (const k of Object.keys(b.S.msg)) assert.equal(k, 'S5', 'only this family\'s message threads');
 });
 
 test('a student sees only themself', async () => {
@@ -131,6 +131,62 @@ test('a teacher can change only their own class\'s recommendation, with a real c
   if (other >= 0) assert.equal((await c.save([{ k: 'recs', key: `${s.id}|${other}`, v: { c: 'e8', l: 'HP' } }])).status, 403);
   assert.equal((await c.save([{ k: 'recs', key: `${s.id}|${i}`, v: { c: 'not-a-course', l: 'HP' } }])).status, 403);
   assert.equal((await c.save([{ k: 'fin', key: s.id, v: { by: 'x' } }])).status, 403);
+});
+
+test('a teacher can submit their own class, and only their own', async () => {
+  const { c } = await as(P.teacher);
+  assert.equal((await c.save([{ k: 'sub', key: 'searcy|A|7', v: 'Dec 15, 2026' }])).status, 200);
+  assert.equal((await c.save([{ k: 'sub', key: 'searcy|A|7', v: 'Dec 16, 2026' }])).status, 200, 'resubmitting updates the row');
+  assert.equal((await c.save([{ k: 'sub', key: 'ledford|G|7', v: 'Dec 15, 2026' }])).status, 403);
+  const { asUser } = await import('../server/db.js');
+  await assert.rejects(asUser({ pid: P.teacher }, q => q(`INSERT INTO records (kind, rkey, staff_key, data) VALUES ('sub','ledford|B|7','ledford','"x"')`)));
+  const gone = await asUser({ pid: P.parentElena }, q => q(`DELETE FROM records WHERE kind = 'sub' RETURNING rkey`));
+  assert.equal(gone.length, 0, 'families cannot clear class submissions');
+});
+
+test('a department head can decide level changes only in their own department', async () => {
+  const { c, b } = await as(P.head);
+  const dept = b.me.headDepts?.[0] ?? Object.keys(b.HEADS || {})[0];
+  const s = b.STU.find(x => x.cls.some(cl => !cl.hidden && cl.nx));
+  const i = s.cls.findIndex(cl => !cl.hidden && cl.nx);
+  const r = await c.save([{ k: 'dc', key: `${s.id}|${i}`, v: { d: 'ok', by: 'Head', at: 'Dec 15, 2026' } }]);
+  assert.equal(r.status, 200, `head decision in own department (${dept}) is saved`);
+  const other = s.cls.findIndex(cl => cl.hidden);
+  if (other >= 0) assert.equal((await c.save([{ k: 'dc', key: `${s.id}|${other}`, v: { d: 'ok' } }])).status, 403);
+});
+
+test('a student request that differs from the teacher goes to the department head only', async () => {
+  const { c, b } = await as(P.head);
+  const s = b.STU.find(x => x.cls.some(cl => !cl.hidden && cl.nx));
+  const i = s.cls.findIndex(cl => !cl.hidden && cl.nx);
+  const other = s.cls.findIndex(cl => cl.hidden);
+  const base = { sid: s.id, i, c: s.cls[i].nx, l: 'HP', at: 'Dec 15, 2026', by: 'Head' };
+  const { c: tc } = await as(P.teacher);
+  assert.equal((await tc.save([{ k: 'sr', key: 'rq-t1', v: { ...base, st: 'approved' } }])).status, 403, 'a teacher cannot decide a student request');
+  const { c: fc } = await as(P.parentKaren);
+  assert.equal((await fc.save([{ k: 'sr', key: 'rq-f1', v: { ...base, sid: 'S1', st: 'approved' } }])).status, 403, 'a family cannot approve its own request');
+  const h1 = await c.save([{ k: 'sr', key: 'rq-h1', v: { ...base, st: 'admin', scm: 'Second opinion, please.' } }]);
+  assert.equal(h1.status, 200, JSON.stringify(h1.body));
+  assert.equal((await c.save([{ k: 'sr', key: 'rq-h1', v: { ...base, st: 'approved' } }])).status, 403, 'the head cannot overrule after sending it to admin');
+  if (other >= 0) assert.equal((await c.save([{ k: 'sr', key: 'rq-h2', v: { ...base, i: other, st: 'denied' } }])).status, 403, 'only in their own department');
+  const hm = await c.save([], [{ k: 'msg', key: s.id, items: [{ by: 'Head', role: 'Math department head', fam: 0, t: 'You can request a waiver for this class.' }] }]);
+  assert.equal(hm.status, 200, 'the head can message the family: ' + JSON.stringify(hm.body));
+  const { c: pc } = await as(P.principal);
+  assert.equal((await pc.save([{ k: 'sr', key: 'rq-h1', v: { ...base, st: 'denied', cm: 'Agree with the teacher.' } }])).status, 200, 'the Principal decides it');
+});
+
+test('families see the decision and staff replies, but not staff comments on the review', async () => {
+  const { c: pc, b: pb } = await as(P.principal);
+  const s1 = pb.STU.find(s => s.id === 'S1');
+  const i = s1.cls.findIndex(cl => cl.nx);
+  assert.equal((await pc.save([{ k: 'sr', key: 'rq-s1', v: { sid: 'S1', i, st: 'denied', c: s1.cls[i].nx, l: 'HP', by: 'Jessica Parsons', cm: 'internal only', at: 'Dec 15, 2026' } }],
+    [{ k: 'msg', key: 'S1', items: [{ by: 'Jessica Parsons', role: 'Principal', fam: 0, t: 'We supported the teacher recommendation. You may request a waiver.' }] }])).status, 200);
+  const { b } = await as(P.parentKaren);
+  assert.equal(b.S.sr['rq-s1'].st, 'denied');
+  assert.equal(b.S.sr['rq-s1'].cm, undefined, 'staff comments are removed');
+  assert.ok((b.S.msg.S1 || []).some(m => /waiver/.test(m.t)), 'the family sees the staff message');
+  const { b: other } = await as(P.parentElena);
+  assert.equal(other.S.sr['rq-s1'], undefined, 'another family cannot see it');
 });
 
 test('a recommendation changed after the family signed reopens the plan', async () => {

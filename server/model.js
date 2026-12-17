@@ -13,8 +13,10 @@ export const CATALOG = JSON.parse(fs.readFileSync(path.join(seedDir, 'catalog.js
 //   keyed by 'sid|idx' (one class): recs dc
 //   keyed by 'sid|course': er
 //   keyed by id with a student: rq pfc
+//   keyed by request id, tied to one class: sr (department head review of a student level request
+//     that does not match the teacher's recommendation; data carries sid and i)
 //   other: sub (class submission, key teacher|block|grade), rml, urd (per user), cfg, fb, arch
-export const DOC_KINDS = ['recs', 'sub', 'el', 'er', 'ap', 'wv', 'fin', 'un', 'dc', 'vx', 'vxs', 'rml', 'urd', 'cfg', 'mapov', 'grov', 'rq', 'pfc', 'fb', 'arch'];
+export const DOC_KINDS = ['recs', 'sub', 'el', 'er', 'ap', 'wv', 'fin', 'un', 'dc', 'vx', 'vxs', 'rml', 'urd', 'cfg', 'mapov', 'grov', 'rq', 'pfc', 'fb', 'arch', 'sr'];
 // Array kinds in the browser that are stored one row per element (element has an id).
 export const ARRAY_DOC_KINDS = { rq: 'id', pfc: 'id', fb: 'id', arch: 'yr' };
 // Append-only streams. Browser arrays; each new element becomes an events row.
@@ -76,6 +78,12 @@ export function rowMeta(kind, key, data, ctx) {
     if (data?.sid != null && data?.i != null) {
       const e = ctx.enrollment(data.sid, +data.i);
       if (e) m.dept_key = e.dept_key;
+    }
+  } else if (kind === 'sr') {
+    m.sid = data?.sid || null;
+    if (data?.sid != null && data?.i != null) {
+      const e = ctx.enrollment(data.sid, +data.i);
+      if (e) { m.staff_key = e.staff_key; m.dept_key = e.dept_key; }
     }
   } else if (kind === 'pfc') m.sid = data?.sid || null;
   else if (kind === 'sub') m.staff_key = key.split('|')[0];
